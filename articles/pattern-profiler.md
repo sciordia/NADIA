@@ -737,7 +737,7 @@ sessionInfo()
 #> [19] yaml_2.3.12                 data.table_1.18.6.1        
 #> [21] knitr_1.52                  rrcov_1.7-7                
 #> [23] S4Arrays_1.12.1             htmlwidgets_1.6.4          
-#> [25] bit_4.6.0                   curl_8.2.0                 
+#> [25] bit_4.6.0                   curl_8.3.0                 
 #> [27] DelayedArray_0.38.2         RColorBrewer_1.1-3         
 #> [29] TTR_0.24.4                  abind_1.4-8                
 #> [31] norm_1.0-11.1               withr_3.0.3                
@@ -747,18 +747,18 @@ sessionInfo()
 #> [39] xts_0.14.3                  e1071_1.7-17               
 #> [41] MASS_7.3-66                 SummarizedExperiment_1.42.0
 #> [43] cli_3.6.6                   mvtnorm_1.5-0              
-#> [45] rmarkdown_2.32              ragg_1.5.2                 
+#> [45] rmarkdown_2.32              ragg_1.6.0                 
 #> [47] generics_0.1.4              otel_0.3.0                 
 #> [49] rlist_0.4.6.2               robustbase_0.99-7          
-#> [51] DBI_1.3.0                   cachem_1.1.0               
+#> [51] DBI_1.4.0                   cachem_1.1.0               
 #> [53] proxy_0.4-29                stringr_1.6.0              
 #> [55] splines_4.6.2               assertthat_0.2.1           
 #> [57] BiocManager_1.30.27         XVector_0.52.0             
-#> [59] matrixStats_1.5.0           vctrs_0.7.3                
+#> [59] matrixStats_1.5.0           vctrs_0.7.4                
 #> [61] Matrix_1.7-6                jsonlite_2.0.0             
 #> [63] bookdown_0.48               IRanges_2.46.0             
 #> [65] S4Vectors_0.50.3            bit64_4.8.6                
-#> [67] clue_0.3-68                 systemfonts_1.3.4          
+#> [67] clue_0.3-68                 systemfonts_1.3.6          
 #> [69] limma_3.68.5                tidyr_1.3.2                
 #> [71] jquerylib_0.1.4             quantmod_0.4.29            
 #> [73] glue_1.8.1                  pkgdown_2.2.1              
@@ -771,7 +771,7 @@ sessionInfo()
 #> [87] Biobase_2.72.0              backports_1.5.1            
 #> [89] broom_1.0.13                bslib_0.12.0               
 #> [91] class_7.3-24                SparseArray_1.12.3         
-#> [93] highcharter_0.9.5           xfun_0.62                  
+#> [93] highcharter_0.9.5           xfun_0.63                  
 #> [95] fs_2.1.0                    MatrixGenerics_1.24.0      
 #> [97] MsCoreUtils_1.24.0          zoo_1.9-1                  
 #> [99] pkgconfig_2.0.3

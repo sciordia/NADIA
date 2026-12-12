@@ -365,9 +365,9 @@ knitr::kable(
 | File | Contents | Size |
 |:---|:---|---:|
 | BoxPlot_Input_cycloess_Impseqrob_min.tsv | Long-format boxplot input | 1999.3 KB |
-| matrix_log2_cycloess_Impseqrob_min.tsv | Imputed intensity matrix | 450.0 KB |
+| matrix_log2_cycloess_Impseqrob_min.tsv | Imputed intensity matrix | 450.1 KB |
 | matrix_log2_cycloess.tsv | Normalised intensity matrix | 423.1 KB |
-| PCA_Input_cycloess_Impseqrob_min.tsv | Long-format PCA input | 2325.5 KB |
+| PCA_Input_cycloess_Impseqrob_min.tsv | Long-format PCA input | 2325.8 KB |
 | VolcanoPlot_Input_cycloess_Impseqrob_min.tsv | Differential-abundance results | 637.4 KB |
 
 Files created by the default TSV export. {.table}
@@ -1278,9 +1278,9 @@ sessionInfo()
 #> [1] NADIA_1.0.1        DynDoc_1.90.0      widgetTools_1.90.0 BiocStyle_2.40.0  
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] SummarizedExperiment_1.42.0 xfun_0.62                   bslib_0.12.0               
+#>  [1] SummarizedExperiment_1.42.0 xfun_0.63                   bslib_0.12.0               
 #>  [4] htmlwidgets_1.6.4           Biobase_2.72.0              lattice_0.23-1             
-#>  [7] crosstalk_1.2.2             vctrs_0.7.3                 tools_4.6.2                
+#>  [7] crosstalk_1.2.2             vctrs_0.7.4                 tools_4.6.2                
 #> [10] generics_0.1.4              stats4_4.6.2                tibble_3.3.1               
 #> [13] proxy_0.4-29                DEoptimR_1.2-2              cluster_2.1.8.3            
 #> [16] pkgconfig_2.0.3             Matrix_1.7-6                desc_1.4.3                 
@@ -1299,11 +1299,11 @@ sessionInfo()
 #> [55] magrittr_2.0.5              S4Arrays_1.12.1             rrcovNA_0.5-3              
 #> [58] e1071_1.7-17                reactR_0.6.1                withr_3.0.3                
 #> [61] rmarkdown_2.32              XVector_0.52.0              matrixStats_1.5.0          
-#> [64] otel_0.3.0                  norm_1.0-11.1               ragg_1.5.2                 
+#> [64] otel_0.3.0                  norm_1.0-11.1               ragg_1.6.0                 
 #> [67] tkWidgets_1.90.0            evaluate_1.0.5              knitr_1.52                 
 #> [70] GenomicRanges_1.64.0        IRanges_2.46.0              rlang_1.3.0                
-#> [73] reactable_0.4.5             glue_1.8.1                  DBI_1.3.0                  
+#> [73] reactable_0.4.5             glue_1.8.1                  DBI_1.4.0                  
 #> [76] BiocManager_1.30.27         BiocGenerics_0.58.1         jsonlite_2.0.0             
 #> [79] R6_2.6.1                    Mfuzz_2.72.0                MsCoreUtils_1.24.0         
-#> [82] MatrixGenerics_1.24.0       systemfonts_1.3.4           fs_2.1.0
+#> [82] MatrixGenerics_1.24.0       systemfonts_1.3.6           fs_2.1.0
 ```

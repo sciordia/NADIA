@@ -223,8 +223,8 @@ pvca_default <- pvca_analysis(
 
 pvca_default$variance_components
 #>       label     weights   category
-#> 1 Condition 0.998364382 biological
-#> 2  Below 1% 0.001635618   residual
+#> 1 Condition 0.998365012 biological
+#> 2  Below 1% 0.001634988   residual
 ```
 
 Condition accounts for almost all of the reported variation, while
@@ -255,13 +255,13 @@ pvca_before <- pvca_analysis(
 
 pvca_before$variance_components
 #>                 label      weights   category
-#> 1           Condition 0.7021402345 biological
-#> 2           Digestion 0.2742063184  technical
-#> 3 Digestion:Condition 0.0222708653 biol:techn
-#> 4 Injection:Condition 0.0005416905 biol:techn
-#> 5           Injection 0.0002480711  technical
-#> 6 Digestion:Injection 0.0001029695  technical
-#> 7               resid 0.0004898508   residual
+#> 1           Condition 0.7021396040 biological
+#> 2           Digestion 0.2742111706  technical
+#> 3 Digestion:Condition 0.0222666868 biol:techn
+#> 4 Injection:Condition 0.0005416431 biol:techn
+#> 5           Injection 0.0002481089  technical
+#> 6 Digestion:Injection 0.0001029992  technical
+#> 7               resid 0.0004897874   residual
 ```
 
 After increasing the threshold, digestion accounts for **27.4%** of the
@@ -514,13 +514,13 @@ pvca_comparison$weights_after <- formatC(
 
 pvca_comparison
 #>                 label weights_before weights_after
-#> 1           Condition     0.70214023    0.77501535
-#> 2           Digestion     0.27420632    0.00000002
-#> 3 Digestion:Condition     0.02227087    0.03051548
-#> 4 Digestion:Injection     0.00010297    0.03128563
-#> 5           Injection     0.00024807    0.05424928
-#> 6 Injection:Condition     0.00054169    0.02173484
-#> 7               resid     0.00048985    0.08719940
+#> 1           Condition     0.70213960    0.77501702
+#> 2           Digestion     0.27421117    0.00000002
+#> 3 Digestion:Condition     0.02226669    0.03051595
+#> 4 Digestion:Injection     0.00010300    0.03128569
+#> 5           Injection     0.00024811    0.05424928
+#> 6 Injection:Condition     0.00054164    0.02173619
+#> 7               resid     0.00048979    0.08719586
 ```
 
 The estimated digestion contribution falls from 27.4% to a value close
@@ -733,10 +733,10 @@ tmt_pvca_before <- pvca_analysis(
 
 tmt_pvca_before$variance_components
 #>           label      weights   category
-#> 1           Mix 0.6907002599  technical
-#> 2     Condition 0.3054259524 biological
-#> 3 Mix:Condition 0.0036035945 biol:techn
-#> 4         resid 0.0002701932   residual
+#> 1           Mix 0.6907005308  technical
+#> 2     Condition 0.3054257141 biological
+#> 3 Mix:Condition 0.0036036230 biol:techn
+#> 4         resid 0.0002701321   residual
 ```
 
 Before correction, TMT mix accounts for 69.1% of the weighted variation
@@ -811,10 +811,10 @@ tmt_pvca_comparison$weights_after <- formatC(
 
 tmt_pvca_comparison
 #>           label weights_before weights_after
-#> 1     Condition     0.30542595    0.96840802
-#> 2           Mix     0.69070026    0.00000000
-#> 3 Mix:Condition     0.00360359    0.03010062
-#> 4         resid     0.00027019    0.00149137
+#> 1     Condition     0.30542571    0.96840802
+#> 2           Mix     0.69070053    0.00000000
+#> 3 Mix:Condition     0.00360362    0.03010062
+#> 4         resid     0.00027013    0.00149137
 ```
 
 The estimated contribution of mix falls from 69.1% to a value close to
@@ -1114,20 +1114,20 @@ sessionInfo()
 #> [1] NADIA_1.0.1      BiocStyle_2.40.0
 #> 
 #> loaded via a namespace (and not attached):
-#>   [1] DBI_1.3.0                   Rdpack_2.6.6               
+#>   [1] DBI_1.4.0                   Rdpack_2.6.6               
 #>   [3] rlang_1.3.0                 magrittr_2.0.5             
 #>   [5] clue_0.3-68                 snakecase_0.11.1           
-#>   [7] otel_0.3.0                  RSQLite_3.53.3             
+#>   [7] otel_0.3.0                  RSQLite_3.54.1             
 #>   [9] matrixStats_1.5.0           compiler_4.6.2             
 #>  [11] mgcv_1.9-4                  png_0.1-9                  
-#>  [13] systemfonts_1.3.4           vctrs_0.7.3                
+#>  [13] systemfonts_1.3.6           vctrs_0.7.4                
 #>  [15] sva_3.60.0                  stringr_1.6.0              
 #>  [17] pkgconfig_2.0.3             crayon_1.5.3               
 #>  [19] fastmap_1.2.0               XVector_0.52.0             
 #>  [21] labeling_0.4.3              rmarkdown_2.32             
 #>  [23] BERT_1.8.0                  nloptr_2.2.1               
-#>  [25] ragg_1.5.2                  bit_4.6.0                  
-#>  [27] purrr_1.2.2                 xfun_0.62                  
+#>  [25] ragg_1.6.0                  bit_4.6.0                  
+#>  [27] purrr_1.2.2                 xfun_0.63                  
 #>  [29] cachem_1.1.0                jsonlite_2.0.0             
 #>  [31] blob_1.3.0                  DelayedArray_0.38.2        
 #>  [33] BiocParallel_1.46.0         parallel_4.6.2             
@@ -1146,7 +1146,7 @@ sessionInfo()
 #>  [59] yaml_2.3.12                 codetools_0.2-20           
 #>  [61] lattice_0.23-1              tibble_3.3.1               
 #>  [63] KEGGREST_1.52.2             Biobase_2.72.0             
-#>  [65] withr_3.0.3                 S7_1.0.0                   
+#>  [65] withr_3.0.3                 S7_1.0.1                   
 #>  [67] evaluate_1.0.5              survival_3.8-12            
 #>  [69] desc_1.4.3                  rrcovNA_0.5-3              
 #>  [71] norm_1.0-11.1               Biostrings_2.80.2          
@@ -1154,7 +1154,7 @@ sessionInfo()
 #>  [75] MatrixGenerics_1.24.0       foreach_1.5.2              
 #>  [77] stats4_4.6.2                reformulas_0.4.4           
 #>  [79] pcaPP_2.0-7                 generics_0.1.4             
-#>  [81] S4Vectors_0.50.3            ggplot2_4.0.4              
+#>  [81] S4Vectors_0.50.3            ggplot2_4.0.5              
 #>  [83] scales_1.4.0                minqa_1.2.8                
 #>  [85] xtable_1.8-8                glue_1.8.1                 
 #>  [87] janitor_2.2.1               tools_4.6.2                

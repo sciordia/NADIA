@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">NADIA</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,7 +83,7 @@
 Ciordia</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/sciordia/NADIA/blob/RELEASE_3_24/vignettes/batch-correction.Rmd" class="external-link"><code>vignettes/batch-correction.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sciordia/NADIA/blob/v1.0.1/vignettes/batch-correction.Rmd" class="external-link"><code>vignettes/batch-correction.Rmd</code></a></small>
       <div class="d-none name"><code>batch-correction.Rmd</code></div>
     </div>
 
@@ -286,8 +286,8 @@ the following result:</p>
 <span></span>
 <span><span class="va">pvca_default</span><span class="op">$</span><span class="va">variance_components</span></span>
 <span><span class="co">#&gt;       label     weights   category</span></span>
-<span><span class="co">#&gt; 1 Condition 0.998364382 biological</span></span>
-<span><span class="co">#&gt; 2  Below 1% 0.001635618   residual</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 Condition 0.998365012 biological</span></span>
+<span><span class="co">#&gt; 2  Below 1% 0.001634988   residual</span></span></code></pre></div>
 <p>Condition accounts for almost all of the reported variation, while
 digestion is absent from the table. This is surprising because the
 simulated digestion effect is known to be present.</p>
@@ -313,13 +313,13 @@ later components, which are excluded from the default decomposition.</p>
 <span></span>
 <span><span class="va">pvca_before</span><span class="op">$</span><span class="va">variance_components</span></span>
 <span><span class="co">#&gt;                 label      weights   category</span></span>
-<span><span class="co">#&gt; 1           Condition 0.7021402345 biological</span></span>
-<span><span class="co">#&gt; 2           Digestion 0.2742063184  technical</span></span>
-<span><span class="co">#&gt; 3 Digestion:Condition 0.0222708653 biol:techn</span></span>
-<span><span class="co">#&gt; 4 Injection:Condition 0.0005416905 biol:techn</span></span>
-<span><span class="co">#&gt; 5           Injection 0.0002480711  technical</span></span>
-<span><span class="co">#&gt; 6 Digestion:Injection 0.0001029695  technical</span></span>
-<span><span class="co">#&gt; 7               resid 0.0004898508   residual</span></span></code></pre></div>
+<span><span class="co">#&gt; 1           Condition 0.7021396040 biological</span></span>
+<span><span class="co">#&gt; 2           Digestion 0.2742111706  technical</span></span>
+<span><span class="co">#&gt; 3 Digestion:Condition 0.0222666868 biol:techn</span></span>
+<span><span class="co">#&gt; 4 Injection:Condition 0.0005416431 biol:techn</span></span>
+<span><span class="co">#&gt; 5           Injection 0.0002481089  technical</span></span>
+<span><span class="co">#&gt; 6 Digestion:Injection 0.0001029992  technical</span></span>
+<span><span class="co">#&gt; 7               resid 0.0004897874   residual</span></span></code></pre></div>
 <p>After increasing the threshold, digestion accounts for
 <strong>27.4%</strong> of the weighted variation and condition for
 <strong>70.2%</strong>. The batch effect does not need to dominate the
@@ -574,13 +574,13 @@ determine whether the biological structure remains visible:</p>
 <span></span>
 <span><span class="va">pvca_comparison</span></span>
 <span><span class="co">#&gt;                 label weights_before weights_after</span></span>
-<span><span class="co">#&gt; 1           Condition     0.70214023    0.77501535</span></span>
-<span><span class="co">#&gt; 2           Digestion     0.27420632    0.00000002</span></span>
-<span><span class="co">#&gt; 3 Digestion:Condition     0.02227087    0.03051548</span></span>
-<span><span class="co">#&gt; 4 Digestion:Injection     0.00010297    0.03128563</span></span>
-<span><span class="co">#&gt; 5           Injection     0.00024807    0.05424928</span></span>
-<span><span class="co">#&gt; 6 Injection:Condition     0.00054169    0.02173484</span></span>
-<span><span class="co">#&gt; 7               resid     0.00048985    0.08719940</span></span></code></pre></div>
+<span><span class="co">#&gt; 1           Condition     0.70213960    0.77501702</span></span>
+<span><span class="co">#&gt; 2           Digestion     0.27421117    0.00000002</span></span>
+<span><span class="co">#&gt; 3 Digestion:Condition     0.02226669    0.03051595</span></span>
+<span><span class="co">#&gt; 4 Digestion:Injection     0.00010300    0.03128569</span></span>
+<span><span class="co">#&gt; 5           Injection     0.00024811    0.05424928</span></span>
+<span><span class="co">#&gt; 6 Injection:Condition     0.00054164    0.02173619</span></span>
+<span><span class="co">#&gt; 7               resid     0.00048979    0.08719586</span></span></code></pre></div>
 <p>The estimated digestion contribution falls from 27.4% to a value
 close to zero, while the relative share assigned to condition rises from
 70.2% to 77.5%. This is the desired direction: the known technical
@@ -770,10 +770,10 @@ the reference assay used for the initial variance decomposition:</p>
 <span></span>
 <span><span class="va">tmt_pvca_before</span><span class="op">$</span><span class="va">variance_components</span></span>
 <span><span class="co">#&gt;           label      weights   category</span></span>
-<span><span class="co">#&gt; 1           Mix 0.6907002599  technical</span></span>
-<span><span class="co">#&gt; 2     Condition 0.3054259524 biological</span></span>
-<span><span class="co">#&gt; 3 Mix:Condition 0.0036035945 biol:techn</span></span>
-<span><span class="co">#&gt; 4         resid 0.0002701932   residual</span></span></code></pre></div>
+<span><span class="co">#&gt; 1           Mix 0.6907005308  technical</span></span>
+<span><span class="co">#&gt; 2     Condition 0.3054257141 biological</span></span>
+<span><span class="co">#&gt; 3 Mix:Condition 0.0036036230 biol:techn</span></span>
+<span><span class="co">#&gt; 4         resid 0.0002701321   residual</span></span></code></pre></div>
 <p>Before correction, TMT mix accounts for 69.1% of the weighted
 variation and condition for 30.5%. Unlike the preceding simulation, no
 numerical shift was introduced artificially: this structure is present
@@ -837,10 +837,10 @@ the mix-associated component was removed:</p>
 <span></span>
 <span><span class="va">tmt_pvca_comparison</span></span>
 <span><span class="co">#&gt;           label weights_before weights_after</span></span>
-<span><span class="co">#&gt; 1     Condition     0.30542595    0.96840802</span></span>
-<span><span class="co">#&gt; 2           Mix     0.69070026    0.00000000</span></span>
-<span><span class="co">#&gt; 3 Mix:Condition     0.00360359    0.03010062</span></span>
-<span><span class="co">#&gt; 4         resid     0.00027019    0.00149137</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     Condition     0.30542571    0.96840802</span></span>
+<span><span class="co">#&gt; 2           Mix     0.69070053    0.00000000</span></span>
+<span><span class="co">#&gt; 3 Mix:Condition     0.00360362    0.03010062</span></span>
+<span><span class="co">#&gt; 4         resid     0.00027013    0.00149137</span></span></code></pre></div>
 <p>The estimated contribution of mix falls from 69.1% to a value close
 to zero, while the relative share assigned to condition rises from 30.5%
 to 96.8%. This confirms removal of the visible mix structure, but it
@@ -1116,20 +1116,20 @@ batch-correction method.</p></li>
 <span><span class="co">#&gt; [1] NADIA_1.0.1      BiocStyle_2.40.0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
-<span><span class="co">#&gt;   [1] DBI_1.3.0                   Rdpack_2.6.6               </span></span>
+<span><span class="co">#&gt;   [1] DBI_1.4.0                   Rdpack_2.6.6               </span></span>
 <span><span class="co">#&gt;   [3] rlang_1.3.0                 magrittr_2.0.5             </span></span>
 <span><span class="co">#&gt;   [5] clue_0.3-68                 snakecase_0.11.1           </span></span>
-<span><span class="co">#&gt;   [7] otel_0.3.0                  RSQLite_3.53.3             </span></span>
+<span><span class="co">#&gt;   [7] otel_0.3.0                  RSQLite_3.54.1             </span></span>
 <span><span class="co">#&gt;   [9] matrixStats_1.5.0           compiler_4.6.2             </span></span>
 <span><span class="co">#&gt;  [11] mgcv_1.9-4                  png_0.1-9                  </span></span>
-<span><span class="co">#&gt;  [13] systemfonts_1.3.4           vctrs_0.7.3                </span></span>
+<span><span class="co">#&gt;  [13] systemfonts_1.3.6           vctrs_0.7.4                </span></span>
 <span><span class="co">#&gt;  [15] sva_3.60.0                  stringr_1.6.0              </span></span>
 <span><span class="co">#&gt;  [17] pkgconfig_2.0.3             crayon_1.5.3               </span></span>
 <span><span class="co">#&gt;  [19] fastmap_1.2.0               XVector_0.52.0             </span></span>
 <span><span class="co">#&gt;  [21] labeling_0.4.3              rmarkdown_2.32             </span></span>
 <span><span class="co">#&gt;  [23] BERT_1.8.0                  nloptr_2.2.1               </span></span>
-<span><span class="co">#&gt;  [25] ragg_1.5.2                  bit_4.6.0                  </span></span>
-<span><span class="co">#&gt;  [27] purrr_1.2.2                 xfun_0.62                  </span></span>
+<span><span class="co">#&gt;  [25] ragg_1.6.0                  bit_4.6.0                  </span></span>
+<span><span class="co">#&gt;  [27] purrr_1.2.2                 xfun_0.63                  </span></span>
 <span><span class="co">#&gt;  [29] cachem_1.1.0                jsonlite_2.0.0             </span></span>
 <span><span class="co">#&gt;  [31] blob_1.3.0                  DelayedArray_0.38.2        </span></span>
 <span><span class="co">#&gt;  [33] BiocParallel_1.46.0         parallel_4.6.2             </span></span>
@@ -1148,7 +1148,7 @@ batch-correction method.</p></li>
 <span><span class="co">#&gt;  [59] yaml_2.3.12                 codetools_0.2-20           </span></span>
 <span><span class="co">#&gt;  [61] lattice_0.23-1              tibble_3.3.1               </span></span>
 <span><span class="co">#&gt;  [63] KEGGREST_1.52.2             Biobase_2.72.0             </span></span>
-<span><span class="co">#&gt;  [65] withr_3.0.3                 S7_1.0.0                   </span></span>
+<span><span class="co">#&gt;  [65] withr_3.0.3                 S7_1.0.1                   </span></span>
 <span><span class="co">#&gt;  [67] evaluate_1.0.5              survival_3.8-12            </span></span>
 <span><span class="co">#&gt;  [69] desc_1.4.3                  rrcovNA_0.5-3              </span></span>
 <span><span class="co">#&gt;  [71] norm_1.0-11.1               Biostrings_2.80.2          </span></span>
@@ -1156,7 +1156,7 @@ batch-correction method.</p></li>
 <span><span class="co">#&gt;  [75] MatrixGenerics_1.24.0       foreach_1.5.2              </span></span>
 <span><span class="co">#&gt;  [77] stats4_4.6.2                reformulas_0.4.4           </span></span>
 <span><span class="co">#&gt;  [79] pcaPP_2.0-7                 generics_0.1.4             </span></span>
-<span><span class="co">#&gt;  [81] S4Vectors_0.50.3            ggplot2_4.0.4              </span></span>
+<span><span class="co">#&gt;  [81] S4Vectors_0.50.3            ggplot2_4.0.5              </span></span>
 <span><span class="co">#&gt;  [83] scales_1.4.0                minqa_1.2.8                </span></span>
 <span><span class="co">#&gt;  [85] xtable_1.8-8                glue_1.8.1                 </span></span>
 <span><span class="co">#&gt;  [87] janitor_2.2.1               tools_4.6.2                </span></span>

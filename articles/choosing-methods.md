@@ -672,24 +672,24 @@ sessionInfo()
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] tidyselect_1.2.1    viridisLite_0.4.3   rrcovNA_0.5-3       dplyr_1.2.1        
-#>  [5] farver_2.1.2        S7_1.0.0            fastmap_1.2.0       digest_0.6.39      
+#>  [5] farver_2.1.2        S7_1.0.1            fastmap_1.2.0       digest_0.6.39      
 #>  [9] lifecycle_1.0.5     cluster_2.1.8.3     statmod_1.5.2       magrittr_2.0.5     
 #> [13] compiler_4.6.2      rlang_1.3.0         sass_0.5.0          tools_4.6.2        
 #> [17] yaml_2.3.12         knitr_1.52          rrcov_1.7-7         S4Arrays_1.12.1    
 #> [21] labeling_0.4.3      htmlwidgets_1.6.4   DelayedArray_0.38.2 RColorBrewer_1.1-3 
 #> [25] abind_1.4-8         norm_1.0-11.1       withr_3.0.3         purrr_1.2.2        
-#> [29] desc_1.4.3          grid_4.6.2          pcaPP_2.0-7         ggplot2_4.0.4      
+#> [29] desc_1.4.3          grid_4.6.2          pcaPP_2.0-7         ggplot2_4.0.5      
 #> [33] scales_1.4.0        MASS_7.3-66         tmvtnorm_1.7        cli_3.6.6          
-#> [37] mvtnorm_1.5-0       rmarkdown_2.32      vegan_2.7-8         ragg_1.5.2         
+#> [37] mvtnorm_1.5-0       rmarkdown_2.32      vegan_2.7-8         ragg_1.6.0         
 #> [41] otel_0.3.0          robustbase_0.99-7   cachem_1.1.0        splines_4.6.2      
 #> [45] parallel_4.6.2      impute_1.86.0       BiocManager_1.30.27 XVector_0.52.0     
-#> [49] vctrs_0.7.3         sandwich_3.1-3      Matrix_1.7-6        jsonlite_2.0.0     
-#> [53] bookdown_0.48       imputeLCMD_2.1      clue_0.3-68         systemfonts_1.3.4  
+#> [49] vctrs_0.7.4         sandwich_3.1-3      Matrix_1.7-6        jsonlite_2.0.0     
+#> [53] bookdown_0.48       imputeLCMD_2.1      clue_0.3-68         systemfonts_1.3.6  
 #> [57] limma_3.68.5        tidyr_1.3.2         jquerylib_0.1.4     glue_1.8.1         
 #> [61] pkgdown_2.2.1       DEoptimR_1.2-2      gmm_1.9-1           gtable_0.3.6       
 #> [65] tibble_3.3.1        pillar_1.11.1       pcaMethods_2.4.0    htmltools_0.5.9    
 #> [69] R6_2.6.1            textshaping_1.1.0   evaluate_1.0.5      lattice_0.23-1     
 #> [73] bslib_0.12.0        Rcpp_1.1.2          SparseArray_1.12.3  nlme_3.1-171       
-#> [77] permute_0.10-1      mgcv_1.9-4          xfun_0.62           zoo_1.9-1          
+#> [77] permute_0.10-1      mgcv_1.9-4          xfun_0.63           zoo_1.9-1          
 #> [81] fs_2.1.0            MsCoreUtils_1.24.0  pkgconfig_2.0.3
 ```

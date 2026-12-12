@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/sciordia/NADIA/blob/RELEASE_3_24/inst/CITATION)
+[`inst/CITATION`](https://github.com/sciordia/NADIA/blob/v1.0.1/inst/CITATION)
 
 Ciordia S (2026). NADIA: Missing Value-Aware Differential Abundance
 Analysis of DIA Proteomics Data. R package version 1.0.1.

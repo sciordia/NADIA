@@ -1039,10 +1039,10 @@ sessionInfo()
 #> [1] NADIA_1.0.1      BiocStyle_2.40.0
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] SummarizedExperiment_1.42.0 xfun_0.62                  
+#>  [1] SummarizedExperiment_1.42.0 xfun_0.63                  
 #>  [3] bslib_0.12.0                htmlwidgets_1.6.4          
 #>  [5] Biobase_2.72.0              lattice_0.23-1             
-#>  [7] vctrs_0.7.3                 tools_4.6.2                
+#>  [7] vctrs_0.7.4                 tools_4.6.2                
 #>  [9] generics_0.1.4              stats4_4.6.2               
 #> [11] tibble_3.3.1                DEoptimR_1.2-2             
 #> [13] cluster_2.1.8.3             pkgconfig_2.0.3            
@@ -1069,12 +1069,12 @@ sessionInfo()
 #> [55] withr_3.0.3                 rmarkdown_2.32             
 #> [57] XVector_0.52.0              matrixStats_1.5.0          
 #> [59] otel_0.3.0                  norm_1.0-11.1              
-#> [61] ragg_1.5.2                  evaluate_1.0.5             
+#> [61] ragg_1.6.0                  evaluate_1.0.5             
 #> [63] knitr_1.52                  GenomicRanges_1.64.0       
 #> [65] IRanges_2.46.0              rlang_1.3.0                
 #> [67] glue_1.8.1                  BiocManager_1.30.27        
 #> [69] BiocGenerics_0.58.1         jsonlite_2.0.0             
 #> [71] R6_2.6.1                    MatrixGenerics_1.24.0      
-#> [73] systemfonts_1.3.4           fs_2.1.0                   
+#> [73] systemfonts_1.3.6           fs_2.1.0                   
 #> [75] MsCoreUtils_1.24.0
 ```

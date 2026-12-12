@@ -1328,7 +1328,7 @@ sessionInfo()
 #> loaded via a namespace (and not attached):
 #>  [1] tidyselect_1.2.1            rrcovNA_0.5-3              
 #>  [3] farver_2.1.2                dplyr_1.2.1                
-#>  [5] S7_1.0.0                    fastmap_1.2.0              
+#>  [5] S7_1.0.1                    fastmap_1.2.0              
 #>  [7] pROC_1.19.1                 digest_0.6.39              
 #>  [9] timechange_0.4.0            lifecycle_1.0.5            
 #> [11] cluster_2.1.8.3             statmod_1.5.2              
@@ -1338,27 +1338,27 @@ sessionInfo()
 #> [19] data.table_1.18.6.1         knitr_1.52                 
 #> [21] rrcov_1.7-7                 labeling_0.4.3             
 #> [23] S4Arrays_1.12.1             htmlwidgets_1.6.4          
-#> [25] curl_8.2.0                  DelayedArray_0.38.2        
+#> [25] curl_8.3.0                  DelayedArray_0.38.2        
 #> [27] RColorBrewer_1.1-3          TTR_0.24.4                 
 #> [29] abind_1.4-8                 norm_1.0-11.1              
 #> [31] withr_3.0.3                 purrr_1.2.2                
 #> [33] BiocGenerics_0.58.1         desc_1.4.3                 
 #> [35] grid_4.6.2                  pcaPP_2.0-7                
 #> [37] stats4_4.6.2                xts_0.14.3                 
-#> [39] ggplot2_4.0.4               scales_1.4.0               
+#> [39] ggplot2_4.0.5               scales_1.4.0               
 #> [41] MASS_7.3-66                 SummarizedExperiment_1.42.0
 #> [43] cli_3.6.6                   mvtnorm_1.5-0              
-#> [45] rmarkdown_2.32              ragg_1.5.2                 
+#> [45] rmarkdown_2.32              ragg_1.6.0                 
 #> [47] generics_0.1.4              otel_0.3.0                 
 #> [49] rlist_0.4.6.2               robustbase_0.99-7          
 #> [51] cachem_1.1.0                stringr_1.6.0              
 #> [53] splines_4.6.2               assertthat_0.2.1           
 #> [55] BiocManager_1.30.27         XVector_0.52.0             
-#> [57] matrixStats_1.5.0           vctrs_0.7.3                
+#> [57] matrixStats_1.5.0           vctrs_0.7.4                
 #> [59] Matrix_1.7-6                jsonlite_2.0.0             
 #> [61] bookdown_0.48               IRanges_2.46.0             
 #> [63] S4Vectors_0.50.3            clue_0.3-68                
-#> [65] systemfonts_1.3.4           limma_3.68.5               
+#> [65] systemfonts_1.3.6           limma_3.68.5               
 #> [67] tidyr_1.3.2                 jquerylib_0.1.4            
 #> [69] quantmod_0.4.29             glue_1.8.1                 
 #> [71] pkgdown_2.2.1               DEoptimR_1.2-2             
@@ -1371,7 +1371,7 @@ sessionInfo()
 #> [85] Biobase_2.72.0              backports_1.5.1            
 #> [87] broom_1.0.13                bslib_0.12.0               
 #> [89] Rcpp_1.1.2                  SparseArray_1.12.3         
-#> [91] highcharter_0.9.5           xfun_0.62                  
+#> [91] highcharter_0.9.5           xfun_0.63                  
 #> [93] fs_2.1.0                    MatrixGenerics_1.24.0      
 #> [95] MsCoreUtils_1.24.0          zoo_1.9-1                  
 #> [97] pkgconfig_2.0.3
