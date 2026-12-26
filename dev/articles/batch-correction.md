@@ -223,8 +223,8 @@ pvca_default <- pvca_analysis(
 
 pvca_default$variance_components
 #>       label     weights   category
-#> 1 Condition 0.998364844 biological
-#> 2  Below 1% 0.001635156   residual
+#> 1 Condition 0.998364813 biological
+#> 2  Below 1% 0.001635187   residual
 ```
 
 Condition accounts for almost all of the reported variation, while
@@ -255,13 +255,13 @@ pvca_before <- pvca_analysis(
 
 pvca_before$variance_components
 #>                 label      weights   category
-#> 1           Condition 0.7021401719 biological
-#> 2           Digestion 0.2742105406  technical
-#> 3 Digestion:Condition 0.0222670639 biol:techn
-#> 4 Injection:Condition 0.0005417228 biol:techn
-#> 5           Injection 0.0002478541  technical
-#> 6 Digestion:Injection 0.0001029636  technical
-#> 7               resid 0.0004896831   residual
+#> 1           Condition 0.7021398386 biological
+#> 2           Digestion 0.2742079613  technical
+#> 3 Digestion:Condition 0.0222698362 biol:techn
+#> 4 Injection:Condition 0.0005416459 biol:techn
+#> 5           Injection 0.0002480094  technical
+#> 6 Digestion:Injection 0.0001029481  technical
+#> 7               resid 0.0004897605   residual
 ```
 
 After increasing the threshold, digestion accounts for **27.4%** of the
@@ -514,13 +514,13 @@ pvca_comparison$weights_after <- formatC(
 
 pvca_comparison
 #>                 label weights_before weights_after
-#> 1           Condition     0.70214017    0.77501717
-#> 2           Digestion     0.27421054    0.00003316
-#> 3 Digestion:Condition     0.02226706    0.03051652
-#> 4 Digestion:Injection     0.00010296    0.03131737
-#> 5           Injection     0.00024785    0.05424928
-#> 6 Injection:Condition     0.00054172    0.02172705
-#> 7               resid     0.00048968    0.08713946
+#> 1           Condition     0.70213984    0.77501608
+#> 2           Digestion     0.27420796    0.00000088
+#> 3 Digestion:Condition     0.02226984    0.03051592
+#> 4 Digestion:Injection     0.00010295    0.03128345
+#> 5           Injection     0.00024801    0.05424928
+#> 6 Injection:Condition     0.00054165    0.02173450
+#> 7               resid     0.00048976    0.08719988
 ```
 
 The estimated digestion contribution falls from 27.4% to a value close
@@ -733,10 +733,10 @@ tmt_pvca_before <- pvca_analysis(
 
 tmt_pvca_before$variance_components
 #>           label      weights   category
-#> 1           Mix 0.6907005253  technical
-#> 2     Condition 0.3054257968 biological
-#> 3 Mix:Condition 0.0036035437 biol:techn
-#> 4         resid 0.0002701342   residual
+#> 1           Mix 0.6906997848  technical
+#> 2     Condition 0.3054268067 biological
+#> 3 Mix:Condition 0.0036031018 biol:techn
+#> 4         resid 0.0002703067   residual
 ```
 
 Before correction, TMT mix accounts for 69.1% of the weighted variation
@@ -811,10 +811,10 @@ tmt_pvca_comparison$weights_after <- formatC(
 
 tmt_pvca_comparison
 #>           label weights_before weights_after
-#> 1     Condition     0.30542580    0.96840801
-#> 2           Mix     0.69070053    0.00000000
-#> 3 Mix:Condition     0.00360354    0.03010062
-#> 4         resid     0.00027013    0.00149137
+#> 1     Condition     0.30542681    0.96840882
+#> 2           Mix     0.69069978    0.00000000
+#> 3 Mix:Condition     0.00360310    0.03010002
+#> 4         resid     0.00027031    0.00149116
 ```
 
 The estimated contribution of mix falls from 69.1% to a value close to
@@ -1111,69 +1111,69 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.1.0      BiocStyle_2.40.0
+#> [1] NADIA_1.1.1      BiocStyle_2.42.0
 #> 
 #> loaded via a namespace (and not attached):
-#>   [1] DBI_1.3.0                   Rdpack_2.6.6               
+#>   [1] DBI_1.4.0                   Rdpack_2.6.6               
 #>   [3] rlang_1.3.0                 magrittr_2.0.5             
-#>   [5] clue_0.3-68                 snakecase_0.11.1           
-#>   [7] otel_0.3.0                  RSQLite_3.53.3             
-#>   [9] matrixStats_1.5.0           compiler_4.6.2             
+#>   [5] clue_0.3-69                 snakecase_0.11.1           
+#>   [7] otel_0.3.0                  RSQLite_3.54.1             
+#>   [9] matrixStats_1.6.0           compiler_4.6.2             
 #>  [11] mgcv_1.9-4                  png_0.1-9                  
-#>  [13] systemfonts_1.3.4           vctrs_0.7.3                
-#>  [15] sva_3.60.0                  stringr_1.6.0              
+#>  [13] systemfonts_1.3.6           vctrs_0.7.4                
+#>  [15] sva_3.62.1                  stringr_1.6.0              
 #>  [17] pkgconfig_2.0.3             crayon_1.5.3               
-#>  [19] fastmap_1.2.0               XVector_0.52.0             
-#>  [21] labeling_0.4.3              rmarkdown_2.32             
-#>  [23] BERT_1.8.0                  nloptr_2.2.1               
-#>  [25] ragg_1.5.2                  bit_4.6.0                  
-#>  [27] purrr_1.2.2                 xfun_0.62                  
-#>  [29] cachem_1.1.0                jsonlite_2.0.0             
-#>  [31] blob_1.3.0                  DelayedArray_0.38.2        
-#>  [33] BiocParallel_1.46.0         parallel_4.6.2             
+#>  [19] fastmap_1.2.0               XVector_0.54.0             
+#>  [21] labeling_0.4.3              rmarkdown_2.33             
+#>  [23] BERT_1.10.0                 nloptr_2.2.1               
+#>  [25] ragg_1.6.0                  bit_4.6.0                  
+#>  [27] purrr_1.3.0                 xfun_0.64                  
+#>  [29] cachem_1.1.0                jsonlite_2.1.0             
+#>  [31] blob_1.3.0                  DelayedArray_0.40.0        
+#>  [33] BiocParallel_1.48.1         parallel_4.6.2             
 #>  [35] cluster_2.1.8.3             R6_2.6.1                   
 #>  [37] bslib_0.12.0                stringi_1.8.9              
-#>  [39] RColorBrewer_1.1-3          limma_3.68.5               
-#>  [41] genefilter_1.94.0           boot_1.3-32                
-#>  [43] rrcov_1.7-7                 GenomicRanges_1.64.0       
+#>  [39] RColorBrewer_1.1-3          limma_4.0.1                
+#>  [41] genefilter_1.96.0           boot_1.3-32                
+#>  [43] rrcov_1.7-7                 GenomicRanges_1.66.0       
 #>  [45] lubridate_1.9.5             jquerylib_0.1.4            
-#>  [47] Rcpp_1.1.2                  Seqinfo_1.2.0              
-#>  [49] bookdown_0.48               SummarizedExperiment_1.42.0
-#>  [51] iterators_1.0.14            knitr_1.52                 
-#>  [53] IRanges_2.46.0              Matrix_1.7-6               
-#>  [55] splines_4.6.2               timechange_0.4.0           
-#>  [57] tidyselect_1.2.1            abind_1.4-8                
-#>  [59] yaml_2.3.12                 codetools_0.2-20           
-#>  [61] lattice_0.23-1              tibble_3.3.1               
-#>  [63] KEGGREST_1.52.2             Biobase_2.72.0             
-#>  [65] withr_3.0.3                 S7_1.0.0                   
-#>  [67] evaluate_1.0.5              survival_3.8-12            
-#>  [69] desc_1.4.3                  rrcovNA_0.5-3              
-#>  [71] norm_1.0-11.1               Biostrings_2.80.2          
-#>  [73] pillar_1.11.1               BiocManager_1.30.27        
-#>  [75] MatrixGenerics_1.24.0       foreach_1.5.2              
-#>  [77] stats4_4.6.2                reformulas_0.4.4           
-#>  [79] pcaPP_2.0-7                 generics_0.1.4             
-#>  [81] S4Vectors_0.50.3            ggplot2_4.0.4              
-#>  [83] scales_1.4.0                minqa_1.2.8                
-#>  [85] xtable_1.8-8                glue_1.8.1                 
-#>  [87] janitor_2.2.1               tools_4.6.2                
-#>  [89] robustbase_0.99-7           lme4_2.1-0                 
-#>  [91] locfit_1.5-9.12             annotate_1.90.0            
+#>  [47] Rcpp_1.1.2                  Seqinfo_1.4.0              
+#>  [49] bookdown_0.48               SummarizedExperiment_1.44.1
+#>  [51] iterators_1.0.14            knitr_1.53                 
+#>  [53] BiocBaseUtils_1.16.0        IRanges_2.48.0             
+#>  [55] Matrix_1.7-6                splines_4.6.2              
+#>  [57] timechange_0.4.0            tidyselect_1.2.1           
+#>  [59] abind_1.4-8                 yaml_2.3.12                
+#>  [61] codetools_0.2-20            lattice_0.23-1             
+#>  [63] tibble_3.3.1                KEGGREST_1.54.0            
+#>  [65] Biobase_2.74.1              withr_3.0.3                
+#>  [67] S7_1.0.1                    evaluate_1.0.5             
+#>  [69] survival_3.8-12             desc_1.4.3                 
+#>  [71] rrcovNA_0.5-3               norm_1.0-11.1              
+#>  [73] Biostrings_2.82.0           pillar_1.11.1              
+#>  [75] BiocManager_1.30.28         MatrixGenerics_1.26.0      
+#>  [77] foreach_1.5.2               stats4_4.6.2               
+#>  [79] reformulas_0.4.4            pcaPP_2.0-7                
+#>  [81] generics_0.1.4              S4Vectors_0.52.1           
+#>  [83] ggplot2_4.0.5               scales_1.4.0               
+#>  [85] minqa_1.2.8                 xtable_1.8-8               
+#>  [87] glue_1.8.1                  janitor_2.2.1              
+#>  [89] tools_4.6.2                 robustbase_0.99-7          
+#>  [91] lme4_2.1-0                  annotate_1.92.0            
 #>  [93] XML_3.99-0.25               fs_2.1.0                   
 #>  [95] mvtnorm_1.5-0               grid_4.6.2                 
 #>  [97] tidyr_1.3.2                 rbibutils_2.4.1            
-#>  [99] edgeR_4.10.7                AnnotationDbi_1.74.0       
-#> [101] MsCoreUtils_1.24.0          nlme_3.1-171               
+#>  [99] edgeR_5.0.1                 AnnotationDbi_1.76.1       
+#> [101] MsCoreUtils_1.26.0          nlme_3.1-171               
 #> [103] cli_3.6.6                   textshaping_1.1.0          
-#> [105] S4Arrays_1.12.1             dplyr_1.2.1                
+#> [105] S4Arrays_1.14.3             dplyr_1.2.1                
 #> [107] gtable_0.3.6                DEoptimR_1.2-2             
 #> [109] logging_0.10-111            sass_0.5.0                 
-#> [111] digest_0.6.39               BiocGenerics_0.58.1        
-#> [113] SparseArray_1.12.3          htmlwidgets_1.6.4          
+#> [111] digest_0.6.39               BiocGenerics_0.60.1        
+#> [113] SparseArray_1.14.0          htmlwidgets_1.6.4          
 #> [115] farver_2.1.2                memoise_2.0.1              
 #> [117] htmltools_0.5.9             pkgdown_2.2.1              
 #> [119] lifecycle_1.0.5             httr_1.4.9                 
-#> [121] statmod_1.5.2               bit64_4.8.6                
+#> [121] statmod_1.5.3               bit64_4.8.6                
 #> [123] MASS_7.3-66
 ```

@@ -1,5 +1,14 @@
 # Changelog
 
+## NADIA 1.1.1
+
+### New features
+
+- New
+  [`protein_abundance_highchart()`](https://sciordia.github.io/NADIA/dev/reference/protein_abundance_highchart.md):
+  abundance profile of one protein, with imputed values marked and
+  optional significance brackets.
+
 ## NADIA 0.99.2
 
 Changes made in response to the Bioconductor review

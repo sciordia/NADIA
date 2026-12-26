@@ -566,11 +566,14 @@ with the OpDEA ranking and an extended eleven-metric one.
 
 ## Interactive figures
 
-Highcharts volcano plots, boxplots and PCA. Each returns a named list,
-one entry per comparison or mode.
+Highcharts volcano plots, boxplots and PCA, each returning a named list
+with one entry per comparison or mode, and the abundance profile of one
+protein.
 
 - [`volcano_highchart_list()`](https://sciordia.github.io/NADIA/dev/reference/volcano_highchart_list.md)
   : Interactive Volcano Plot with Highcharter
+- [`protein_abundance_highchart()`](https://sciordia.github.io/NADIA/dev/reference/protein_abundance_highchart.md)
+  : Interactive abundance profile of one protein
 - [`boxplot_highchart_list()`](https://sciordia.github.io/NADIA/dev/reference/boxplot_highchart_list.md)
   : Interactive Highcharts Boxplot for Proteomics
 - [`pca_highchart_list()`](https://sciordia.github.io/NADIA/dev/reference/pca_highchart_list.md)
