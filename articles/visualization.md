@@ -1528,47 +1528,44 @@ sessionInfo()
 #> [1] tcltk     stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.1        DynDoc_1.90.0      widgetTools_1.90.0 BiocStyle_2.40.0  
+#> [1] NADIA_1.0.1        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.0  
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                 magrittr_2.0.5             
-#>   [4] clue_0.3-68                 GetoptLong_1.1.1            otel_0.3.0                 
-#>   [7] matrixStats_1.5.0           e1071_1.7-17                compiler_4.6.2             
+#>   [4] clue_0.3-69                 GetoptLong_1.1.1            otel_0.3.0                 
+#>   [7] matrixStats_1.6.0           e1071_1.7-17                compiler_4.6.2             
 #>  [10] png_0.1-9                   systemfonts_1.3.6           vctrs_0.7.4                
 #>  [13] stringr_1.6.0               pkgconfig_2.0.3             shape_1.4.6.1              
-#>  [16] crayon_1.5.3                fastmap_1.2.0               backports_1.5.1            
-#>  [19] XVector_0.52.0              rmarkdown_2.32              ragg_1.6.0                 
-#>  [22] highcharter_0.9.5           purrr_1.2.2                 xfun_0.63                  
-#>  [25] cachem_1.1.0                jsonlite_2.0.0              tidyHeatmap_1.13.1         
-#>  [28] DelayedArray_0.38.2         broom_1.0.13                parallel_4.6.2             
-#>  [31] cluster_2.1.8.3             R6_2.6.1                    bslib_0.12.0               
-#>  [34] stringi_1.8.9               RColorBrewer_1.1-3          limma_3.68.5               
-#>  [37] rlist_0.4.6.2               Mfuzz_2.72.0                rrcov_1.7-7                
-#>  [40] GenomicRanges_1.64.0        lubridate_1.9.5             jquerylib_0.1.4            
-#>  [43] Seqinfo_1.2.0               bookdown_0.48               assertthat_0.2.1           
-#>  [46] SummarizedExperiment_1.42.0 iterators_1.0.14            knitr_1.52                 
-#>  [49] zoo_1.9-1                   IRanges_2.46.0              splines_4.6.2              
-#>  [52] Matrix_1.7-6                timechange_0.4.0            tidyselect_1.2.1           
-#>  [55] abind_1.4-8                 yaml_2.3.12                 viridis_0.6.5              
-#>  [58] doParallel_1.0.17           codetools_0.2-20            curl_8.3.0                 
-#>  [61] lattice_0.23-1              tibble_3.3.1                withr_3.0.3                
-#>  [64] Biobase_2.72.0              quantmod_0.4.29             S7_1.0.1                   
-#>  [67] evaluate_1.0.5              desc_1.4.3                  rrcovNA_0.5-3              
-#>  [70] proxy_0.4-29                norm_1.0-11.1               xts_0.14.3                 
-#>  [73] circlize_0.4.18             pillar_1.11.1               BiocManager_1.30.27        
-#>  [76] MatrixGenerics_1.24.0       tkWidgets_1.90.0            foreach_1.5.2              
-#>  [79] stats4_4.6.2                pcaPP_2.0-7                 generics_0.1.4             
-#>  [82] TTR_0.24.4                  S4Vectors_0.50.3            ggplot2_4.0.5              
-#>  [85] scales_1.4.0                class_7.3-24                glue_1.8.1                 
-#>  [88] tools_4.6.2                 dendextend_1.19.1           robustbase_0.99-7          
-#>  [91] data.table_1.18.6.1         mvtnorm_1.5-0               fs_2.1.0                   
-#>  [94] grid_4.6.2                  tidyr_1.3.2                 MsCoreUtils_1.24.0         
-#>  [97] colorspace_2.1-4            patchwork_1.3.2             cli_3.6.6                  
-#> [100] textshaping_1.1.0           S4Arrays_1.12.1             viridisLite_0.4.3          
-#> [103] ComplexHeatmap_2.28.0       dplyr_1.2.1                 DEoptimR_1.2-2             
-#> [106] gtable_0.3.6                sass_0.5.0                  digest_0.6.39              
-#> [109] BiocGenerics_0.58.1         SparseArray_1.12.3          rjson_0.2.23               
-#> [112] htmlwidgets_1.6.4           farver_2.1.2                htmltools_0.5.9            
-#> [115] pkgdown_2.2.1               lifecycle_1.0.5             statmod_1.5.2              
-#> [118] GlobalOptions_0.1.4         MASS_7.3-66
+#>  [16] crayon_1.5.3                fastmap_1.2.0               XVector_0.54.0             
+#>  [19] rmarkdown_2.33              ragg_1.6.0                  highcharter_12.6.0         
+#>  [22] purrr_1.3.0                 xfun_0.64                   cachem_1.1.0               
+#>  [25] jsonlite_2.1.0              tidyHeatmap_1.13.4          yyjsonr_0.1.22             
+#>  [28] DelayedArray_0.40.0         parallel_4.6.2              cluster_2.1.8.3            
+#>  [31] R6_2.6.1                    bslib_0.12.0                stringi_1.8.9              
+#>  [34] RColorBrewer_1.1-3          limma_4.0.1                 Mfuzz_2.74.0               
+#>  [37] rrcov_1.7-7                 GenomicRanges_1.66.0        jquerylib_0.1.4            
+#>  [40] Seqinfo_1.4.0               bookdown_0.48               SummarizedExperiment_1.44.1
+#>  [43] iterators_1.0.14            knitr_1.53                  zoo_1.9-1                  
+#>  [46] IRanges_2.48.0              splines_4.6.2               Matrix_1.7-6               
+#>  [49] tidyselect_1.2.1            abind_1.4-8                 yaml_2.3.12                
+#>  [52] viridis_0.6.5               doParallel_1.0.17           codetools_0.2-20           
+#>  [55] lattice_0.23-1              tibble_3.3.1                withr_3.0.3                
+#>  [58] Biobase_2.74.1              S7_1.0.1                    evaluate_1.0.5             
+#>  [61] desc_1.4.3                  proxy_0.4-29                rrcovNA_0.5-3              
+#>  [64] norm_1.0-11.1               circlize_0.4.18             pillar_1.11.1              
+#>  [67] BiocManager_1.30.28         MatrixGenerics_1.26.0       tkWidgets_1.92.0           
+#>  [70] foreach_1.5.2               stats4_4.6.2                pcaPP_2.0-7                
+#>  [73] generics_0.1.4              S4Vectors_0.52.1            ggplot2_4.0.5              
+#>  [76] scales_1.4.0                class_7.3-24                glue_1.8.1                 
+#>  [79] tools_4.6.2                 dendextend_1.19.1           robustbase_0.99-7          
+#>  [82] fs_2.1.0                    mvtnorm_1.5-0               grid_4.6.2                 
+#>  [85] tidyr_1.3.2                 MsCoreUtils_1.26.0          colorspace_2.1-4           
+#>  [88] patchwork_1.3.2             cli_3.6.6                   textshaping_1.1.0          
+#>  [91] S4Arrays_1.14.3             viridisLite_0.4.3           ComplexHeatmap_2.30.0      
+#>  [94] dplyr_1.2.1                 gtable_0.3.6                DEoptimR_1.2-2             
+#>  [97] sass_0.5.0                  digest_0.6.39               BiocGenerics_0.60.1        
+#> [100] SparseArray_1.14.0          rjson_0.2.23                htmlwidgets_1.6.4          
+#> [103] farver_2.1.2                htmltools_0.5.9             pkgdown_2.2.1              
+#> [106] lifecycle_1.0.5             GlobalOptions_0.1.4         statmod_1.5.3              
+#> [109] MASS_7.3-66
 ```

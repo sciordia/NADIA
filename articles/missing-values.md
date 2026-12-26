@@ -554,33 +554,33 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.1      BiocStyle_2.40.0
+#> [1] NADIA_1.0.1      BiocStyle_2.42.0
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] SummarizedExperiment_1.42.0 xfun_0.63                   bslib_0.12.0               
-#>  [4] htmlwidgets_1.6.4           Biobase_2.72.0              lattice_0.23-1             
-#>  [7] limpa_1.4.2                 vctrs_0.7.4                 tools_4.6.2                
+#>  [1] SummarizedExperiment_1.44.1 xfun_0.64                   bslib_0.12.0               
+#>  [4] htmlwidgets_1.6.4           Biobase_2.74.1              lattice_0.23-1             
+#>  [7] limpa_1.6.0                 vctrs_0.7.4                 tools_4.6.2                
 #> [10] generics_0.1.4              stats4_4.6.2                tibble_3.3.1               
 #> [13] DEoptimR_1.2-2              cluster_2.1.8.3             pkgconfig_2.0.3            
 #> [16] Matrix_1.7-6                data.table_1.18.6.1         desc_1.4.3                 
-#> [19] S4Vectors_0.50.3            lifecycle_1.0.5             compiler_4.6.2             
-#> [22] stringr_1.6.0               textshaping_1.1.0           statmod_1.5.2              
-#> [25] Seqinfo_1.2.0               clue_0.3-68                 htmltools_0.5.9            
+#> [19] S4Vectors_0.52.1            lifecycle_1.0.5             compiler_4.6.2             
+#> [22] stringr_1.6.0               textshaping_1.1.0           statmod_1.5.3              
+#> [25] Seqinfo_1.4.0               clue_0.3-69                 htmltools_0.5.9            
 #> [28] sass_0.5.0                  yaml_2.3.12                 pillar_1.11.1              
 #> [31] pkgdown_2.2.1               jquerylib_0.1.4             rrcov_1.7-7                
 #> [34] tidyr_1.3.2                 MASS_7.3-66                 cachem_1.1.0               
-#> [37] DelayedArray_0.38.2         limma_3.68.5                abind_1.4-8                
+#> [37] DelayedArray_0.40.0         limma_4.0.1                 abind_1.4-8                
 #> [40] robustbase_0.99-7           tidyselect_1.2.1            digest_0.6.39              
 #> [43] mvtnorm_1.5-0               stringi_1.8.9               dplyr_1.2.1                
-#> [46] purrr_1.2.2                 bookdown_0.48               splines_4.6.2              
+#> [46] purrr_1.3.0                 bookdown_0.48               splines_4.6.2              
 #> [49] pcaPP_2.0-7                 fastmap_1.2.0               grid_4.6.2                 
-#> [52] cli_3.6.6                   SparseArray_1.12.3          magrittr_2.0.5             
-#> [55] S4Arrays_1.12.1             rrcovNA_0.5-3               rmarkdown_2.32             
-#> [58] XVector_0.52.0              matrixStats_1.5.0           otel_0.3.0                 
+#> [52] cli_3.6.6                   SparseArray_1.14.0          magrittr_2.0.5             
+#> [55] S4Arrays_1.14.3             rrcovNA_0.5-3               rmarkdown_2.33             
+#> [58] XVector_0.54.0              matrixStats_1.6.0           otel_0.3.0                 
 #> [61] norm_1.0-11.1               ragg_1.6.0                  evaluate_1.0.5             
-#> [64] knitr_1.52                  GenomicRanges_1.64.0        IRanges_2.46.0             
-#> [67] rlang_1.3.0                 glue_1.8.1                  BiocManager_1.30.27        
-#> [70] BiocGenerics_0.58.1         jsonlite_2.0.0              R6_2.6.1                   
-#> [73] MatrixGenerics_1.24.0       systemfonts_1.3.6           fs_2.1.0                   
-#> [76] MsCoreUtils_1.24.0
+#> [64] knitr_1.53                  GenomicRanges_1.66.0        IRanges_2.48.0             
+#> [67] rlang_1.3.0                 glue_1.8.1                  BiocManager_1.30.28        
+#> [70] BiocGenerics_0.60.1         jsonlite_2.1.0              R6_2.6.1                   
+#> [73] MatrixGenerics_1.26.0       systemfonts_1.3.6           fs_2.1.0                   
+#> [76] MsCoreUtils_1.26.0
 ```

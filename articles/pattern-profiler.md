@@ -517,8 +517,8 @@ profile_plots <- cluster_profile_highchart_list(
   min_membership = 0.70,
   centroid_summary = "median"
 )
-## 
-## profile_plots[[1]]
+
+profile_plots[[1]]
 ```
 
 The first cluster is shown below.
@@ -545,8 +545,8 @@ centroid_plot <- cluster_centroids_highchart(
   centroid_summary = "median",
   title = "Pattern Profiler cluster centroids"
 )
-## 
-## centroid_plot
+
+centroid_plot
 ```
 
 The centroids summarize 370 proteins in cluster 1 and 378 in cluster 2.
@@ -722,57 +722,52 @@ sessionInfo()
 #> [8] base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.1        DynDoc_1.90.0      widgetTools_1.90.0 BiocStyle_2.40.0  
+#> [1] NADIA_1.0.1        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.0  
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] tidyselect_1.2.1            rrcovNA_0.5-3              
 #>  [3] dplyr_1.2.1                 arrow_26.0.1.1             
 #>  [5] fastmap_1.2.0               duckdb_2.0.1               
-#>  [7] digest_0.6.39               timechange_0.4.0           
-#>  [9] lifecycle_1.0.5             Mfuzz_2.72.0               
-#> [11] cluster_2.1.8.3             statmod_1.5.2              
-#> [13] magrittr_2.0.5              compiler_4.6.2             
-#> [15] rlang_1.3.0                 tkWidgets_1.90.0           
-#> [17] sass_0.5.0                  tools_4.6.2                
-#> [19] yaml_2.3.12                 data.table_1.18.6.1        
-#> [21] knitr_1.52                  rrcov_1.7-7                
-#> [23] S4Arrays_1.12.1             htmlwidgets_1.6.4          
-#> [25] bit_4.6.0                   curl_8.3.0                 
-#> [27] DelayedArray_0.38.2         RColorBrewer_1.1-3         
-#> [29] TTR_0.24.4                  abind_1.4-8                
-#> [31] norm_1.0-11.1               withr_3.0.3                
-#> [33] purrr_1.2.2                 BiocGenerics_0.58.1        
-#> [35] desc_1.4.3                  grid_4.6.2                 
-#> [37] pcaPP_2.0-7                 stats4_4.6.2               
-#> [39] xts_0.14.3                  e1071_1.7-17               
-#> [41] MASS_7.3-66                 SummarizedExperiment_1.42.0
-#> [43] cli_3.6.6                   mvtnorm_1.5-0              
-#> [45] rmarkdown_2.32              ragg_1.6.0                 
-#> [47] generics_0.1.4              otel_0.3.0                 
-#> [49] rlist_0.4.6.2               robustbase_0.99-7          
-#> [51] DBI_1.4.0                   cachem_1.1.0               
-#> [53] proxy_0.4-29                stringr_1.6.0              
-#> [55] splines_4.6.2               assertthat_0.2.1           
-#> [57] BiocManager_1.30.27         XVector_0.52.0             
-#> [59] matrixStats_1.5.0           vctrs_0.7.4                
-#> [61] Matrix_1.7-6                jsonlite_2.0.0             
-#> [63] bookdown_0.48               IRanges_2.46.0             
-#> [65] S4Vectors_0.50.3            bit64_4.8.6                
-#> [67] clue_0.3-68                 systemfonts_1.3.6          
-#> [69] limma_3.68.5                tidyr_1.3.2                
-#> [71] jquerylib_0.1.4             quantmod_0.4.29            
-#> [73] glue_1.8.1                  pkgdown_2.2.1              
-#> [75] DEoptimR_1.2-2              lubridate_1.9.5            
-#> [77] stringi_1.8.9               GenomicRanges_1.64.0       
-#> [79] tibble_3.3.1                pillar_1.11.1              
-#> [81] htmltools_0.5.9             Seqinfo_1.2.0              
-#> [83] R6_2.6.1                    textshaping_1.1.0          
-#> [85] evaluate_1.0.5              lattice_0.23-1             
-#> [87] Biobase_2.72.0              backports_1.5.1            
-#> [89] broom_1.0.13                bslib_0.12.0               
-#> [91] class_7.3-24                SparseArray_1.12.3         
-#> [93] highcharter_0.9.5           xfun_0.63                  
-#> [95] fs_2.1.0                    MatrixGenerics_1.24.0      
-#> [97] MsCoreUtils_1.24.0          zoo_1.9-1                  
-#> [99] pkgconfig_2.0.3
+#>  [7] digest_0.6.39               lifecycle_1.0.5            
+#>  [9] Mfuzz_2.74.0                cluster_2.1.8.3            
+#> [11] statmod_1.5.3               magrittr_2.0.5             
+#> [13] compiler_4.6.2              rlang_1.3.0                
+#> [15] tkWidgets_1.92.0            sass_0.5.0                 
+#> [17] tools_4.6.2                 yaml_2.3.12                
+#> [19] knitr_1.53                  rrcov_1.7-7                
+#> [21] S4Arrays_1.14.3             htmlwidgets_1.6.4          
+#> [23] bit_4.6.0                   DelayedArray_0.40.0        
+#> [25] RColorBrewer_1.1-3          abind_1.4-8                
+#> [27] norm_1.0-11.1               withr_3.0.3                
+#> [29] purrr_1.3.0                 BiocGenerics_0.60.1        
+#> [31] desc_1.4.3                  grid_4.6.2                 
+#> [33] pcaPP_2.0-7                 stats4_4.6.2               
+#> [35] e1071_1.7-17                MASS_7.3-66                
+#> [37] SummarizedExperiment_1.44.1 cli_3.6.6                  
+#> [39] mvtnorm_1.5-0               rmarkdown_2.33             
+#> [41] ragg_1.6.0                  generics_0.1.4             
+#> [43] otel_0.3.0                  robustbase_0.99-7          
+#> [45] DBI_1.4.0                   cachem_1.1.0               
+#> [47] proxy_0.4-29                stringr_1.6.0              
+#> [49] splines_4.6.2               assertthat_0.2.1           
+#> [51] BiocManager_1.30.28         XVector_0.54.0             
+#> [53] matrixStats_1.6.0           vctrs_0.7.4                
+#> [55] Matrix_1.7-6                jsonlite_2.1.0             
+#> [57] bookdown_0.48               yyjsonr_0.1.22             
+#> [59] IRanges_2.48.0              S4Vectors_0.52.1           
+#> [61] bit64_4.8.6                 clue_0.3-69                
+#> [63] systemfonts_1.3.6           limma_4.0.1                
+#> [65] tidyr_1.3.2                 jquerylib_0.1.4            
+#> [67] glue_1.8.1                  pkgdown_2.2.1              
+#> [69] DEoptimR_1.2-2              stringi_1.8.9              
+#> [71] GenomicRanges_1.66.0        tibble_3.3.1               
+#> [73] pillar_1.11.1               htmltools_0.5.9            
+#> [75] Seqinfo_1.4.0               R6_2.6.1                   
+#> [77] textshaping_1.1.0           evaluate_1.0.5             
+#> [79] lattice_0.23-1              Biobase_2.74.1             
+#> [81] bslib_0.12.0                class_7.3-24               
+#> [83] SparseArray_1.14.0          highcharter_12.6.0         
+#> [85] xfun_0.64                   fs_2.1.0                   
+#> [87] MatrixGenerics_1.26.0       MsCoreUtils_1.26.0         
+#> [89] zoo_1.9-1                   pkgconfig_2.0.3
 ```

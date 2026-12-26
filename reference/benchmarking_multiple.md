@@ -268,9 +268,6 @@ for (nm in c("cycloess", "quantile")) {
   benchmarking_proteomics(de, ev, output_dir = file.path(root, nm),
                           verbose = FALSE)
 }
-#> Registered S3 method overwritten by 'quantmod':
-#>   method            from
-#>   as.zoo.data.frame zoo 
 result <- benchmarking_multiple(results_dir = root, verbose = FALSE)
 #> import_opdea_results: loaded 2 method(s), 2 comparison(s), 4 rows.
 #> import_confusion_results: loaded 2 method(s), 2 comparison(s), 4 rows.

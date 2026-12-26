@@ -365,9 +365,9 @@ knitr::kable(
 | File | Contents | Size |
 |:---|:---|---:|
 | BoxPlot_Input_cycloess_Impseqrob_min.tsv | Long-format boxplot input | 1999.3 KB |
-| matrix_log2_cycloess_Impseqrob_min.tsv | Imputed intensity matrix | 450.1 KB |
+| matrix_log2_cycloess_Impseqrob_min.tsv | Imputed intensity matrix | 450.0 KB |
 | matrix_log2_cycloess.tsv | Normalised intensity matrix | 423.1 KB |
-| PCA_Input_cycloess_Impseqrob_min.tsv | Long-format PCA input | 2325.8 KB |
+| PCA_Input_cycloess_Impseqrob_min.tsv | Long-format PCA input | 2325.5 KB |
 | VolcanoPlot_Input_cycloess_Impseqrob_min.tsv | Differential-abundance results | 637.4 KB |
 
 Files created by the default TSV export. {.table}
@@ -1275,35 +1275,35 @@ sessionInfo()
 #> [1] tcltk     stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.1        DynDoc_1.90.0      widgetTools_1.90.0 BiocStyle_2.40.0  
+#> [1] NADIA_1.0.1        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.0  
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] SummarizedExperiment_1.42.0 xfun_0.63                   bslib_0.12.0               
-#>  [4] htmlwidgets_1.6.4           Biobase_2.72.0              lattice_0.23-1             
+#>  [1] SummarizedExperiment_1.44.1 xfun_0.64                   bslib_0.12.0               
+#>  [4] htmlwidgets_1.6.4           Biobase_2.74.1              lattice_0.23-1             
 #>  [7] crosstalk_1.2.2             vctrs_0.7.4                 tools_4.6.2                
 #> [10] generics_0.1.4              stats4_4.6.2                tibble_3.3.1               
 #> [13] proxy_0.4-29                DEoptimR_1.2-2              cluster_2.1.8.3            
 #> [16] pkgconfig_2.0.3             Matrix_1.7-6                desc_1.4.3                 
-#> [19] S4Vectors_0.50.3            lifecycle_1.0.5             compiler_4.6.2             
-#> [22] textshaping_1.1.0           statmod_1.5.2               Seqinfo_1.2.0              
-#> [25] clue_0.3-68                 htmltools_0.5.9             class_7.3-24               
+#> [19] S4Vectors_0.52.1            lifecycle_1.0.5             compiler_4.6.2             
+#> [22] textshaping_1.1.0           statmod_1.5.3               Seqinfo_1.4.0              
+#> [25] clue_0.3-69                 htmltools_0.5.9             class_7.3-24               
 #> [28] sass_0.5.0                  lazyeval_0.2.3              yaml_2.3.12                
 #> [31] rrcov_1.7-7                 pillar_1.11.1               pkgdown_2.2.1              
 #> [34] jquerylib_0.1.4             tidyr_1.3.2                 MASS_7.3-66                
-#> [37] cachem_1.1.0                DelayedArray_0.38.2         limma_3.68.5               
+#> [37] cachem_1.1.0                DelayedArray_0.40.0         limma_4.0.1                
 #> [40] abind_1.4-8                 robustbase_0.99-7           tidyselect_1.2.1           
 #> [43] digest_0.6.39               mvtnorm_1.5-0               dplyr_1.2.1                
-#> [46] duckdb_2.0.1                purrr_1.2.2                 bookdown_0.48              
+#> [46] duckdb_2.0.1                purrr_1.3.0                 bookdown_0.48              
 #> [49] splines_4.6.2               pcaPP_2.0-7                 fastmap_1.2.0              
-#> [52] grid_4.6.2                  cli_3.6.6                   SparseArray_1.12.3         
-#> [55] magrittr_2.0.5              S4Arrays_1.12.1             rrcovNA_0.5-3              
+#> [52] grid_4.6.2                  cli_3.6.6                   SparseArray_1.14.0         
+#> [55] magrittr_2.0.5              S4Arrays_1.14.3             rrcovNA_0.5-3              
 #> [58] e1071_1.7-17                reactR_0.6.1                withr_3.0.3                
-#> [61] rmarkdown_2.32              XVector_0.52.0              matrixStats_1.5.0          
+#> [61] rmarkdown_2.33              XVector_0.54.0              matrixStats_1.6.0          
 #> [64] otel_0.3.0                  norm_1.0-11.1               ragg_1.6.0                 
-#> [67] tkWidgets_1.90.0            evaluate_1.0.5              knitr_1.52                 
-#> [70] GenomicRanges_1.64.0        IRanges_2.46.0              rlang_1.3.0                
+#> [67] tkWidgets_1.92.0            evaluate_1.0.5              knitr_1.53                 
+#> [70] GenomicRanges_1.66.0        IRanges_2.48.0              rlang_1.3.0                
 #> [73] reactable_0.4.5             glue_1.8.1                  DBI_1.4.0                  
-#> [76] BiocManager_1.30.27         BiocGenerics_0.58.1         jsonlite_2.0.0             
-#> [79] R6_2.6.1                    Mfuzz_2.72.0                MsCoreUtils_1.24.0         
-#> [82] MatrixGenerics_1.24.0       systemfonts_1.3.6           fs_2.1.0
+#> [76] BiocManager_1.30.28         BiocGenerics_0.60.1         jsonlite_2.1.0             
+#> [79] R6_2.6.1                    Mfuzz_2.74.0                MsCoreUtils_1.26.0         
+#> [82] MatrixGenerics_1.26.0       systemfonts_1.3.6           fs_2.1.0
 ```
