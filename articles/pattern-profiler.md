@@ -722,7 +722,7 @@ sessionInfo()
 #> [8] base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.1        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.0  
+#> [1] NADIA_1.0.2        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.1  
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] tidyselect_1.2.1            rrcovNA_0.5-3              
@@ -754,7 +754,7 @@ sessionInfo()
 #> [53] matrixStats_1.6.0           vctrs_0.7.4                
 #> [55] Matrix_1.7-6                jsonlite_2.1.0             
 #> [57] bookdown_0.48               yyjsonr_0.1.22             
-#> [59] IRanges_2.48.0              S4Vectors_0.52.1           
+#> [59] IRanges_2.48.0              S4Vectors_0.52.2           
 #> [61] bit64_4.8.6                 clue_0.3-69                
 #> [63] systemfonts_1.3.6           limma_4.0.1                
 #> [65] tidyr_1.3.2                 jquerylib_0.1.4            

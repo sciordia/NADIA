@@ -365,9 +365,9 @@ knitr::kable(
 | File | Contents | Size |
 |:---|:---|---:|
 | BoxPlot_Input_cycloess_Impseqrob_min.tsv | Long-format boxplot input | 1999.3 KB |
-| matrix_log2_cycloess_Impseqrob_min.tsv | Imputed intensity matrix | 450.0 KB |
+| matrix_log2_cycloess_Impseqrob_min.tsv | Imputed intensity matrix | 450.1 KB |
 | matrix_log2_cycloess.tsv | Normalised intensity matrix | 423.1 KB |
-| PCA_Input_cycloess_Impseqrob_min.tsv | Long-format PCA input | 2325.5 KB |
+| PCA_Input_cycloess_Impseqrob_min.tsv | Long-format PCA input | 2325.8 KB |
 | VolcanoPlot_Input_cycloess_Impseqrob_min.tsv | Differential-abundance results | 637.4 KB |
 
 Files created by the default TSV export. {.table}
@@ -1275,7 +1275,7 @@ sessionInfo()
 #> [1] tcltk     stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.1        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.0  
+#> [1] NADIA_1.0.2        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.1  
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] SummarizedExperiment_1.44.1 xfun_0.64                   bslib_0.12.0               
@@ -1284,7 +1284,7 @@ sessionInfo()
 #> [10] generics_0.1.4              stats4_4.6.2                tibble_3.3.1               
 #> [13] proxy_0.4-29                DEoptimR_1.2-2              cluster_2.1.8.3            
 #> [16] pkgconfig_2.0.3             Matrix_1.7-6                desc_1.4.3                 
-#> [19] S4Vectors_0.52.1            lifecycle_1.0.5             compiler_4.6.2             
+#> [19] S4Vectors_0.52.2            lifecycle_1.0.5             compiler_4.6.2             
 #> [22] textshaping_1.1.0           statmod_1.5.3               Seqinfo_1.4.0              
 #> [25] clue_0.3-69                 htmltools_0.5.9             class_7.3-24               
 #> [28] sass_0.5.0                  lazyeval_0.2.3              yaml_2.3.12                

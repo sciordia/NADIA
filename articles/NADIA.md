@@ -1152,7 +1152,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.1      BiocStyle_2.42.0
+#> [1] NADIA_1.0.2      BiocStyle_2.42.1
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                
@@ -1189,7 +1189,7 @@ sessionInfo()
 #>  [63] pillar_1.11.1               BiocManager_1.30.28        
 #>  [65] MatrixGenerics_1.26.0       foreach_1.5.2              
 #>  [67] stats4_4.6.2                pcaPP_2.0-7                
-#>  [69] generics_0.1.4              S4Vectors_0.52.1           
+#>  [69] generics_0.1.4              S4Vectors_0.52.2           
 #>  [71] ggplot2_4.0.5               scales_1.4.0               
 #>  [73] glue_1.8.1                  tools_4.6.2                
 #>  [75] dendextend_1.19.1           robustbase_0.99-7          

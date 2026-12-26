@@ -666,9 +666,9 @@ sessionInfo()
 #> 
 #> other attached packages:
 #>  [1] SummarizedExperiment_1.44.1 Biobase_2.74.1              GenomicRanges_1.66.0       
-#>  [4] Seqinfo_1.4.0               IRanges_2.48.0              S4Vectors_0.52.1           
+#>  [4] Seqinfo_1.4.0               IRanges_2.48.0              S4Vectors_0.52.2           
 #>  [7] BiocGenerics_0.60.1         generics_0.1.4              MatrixGenerics_1.26.0      
-#> [10] matrixStats_1.6.0           NADIA_1.0.1                 BiocStyle_2.42.0           
+#> [10] matrixStats_1.6.0           NADIA_1.0.2                 BiocStyle_2.42.1           
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] tidyselect_1.2.1    viridisLite_0.4.3   rrcovNA_0.5-3       dplyr_1.2.1        

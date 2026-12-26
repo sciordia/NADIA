@@ -1,5 +1,14 @@
 # Changelog
 
+## NADIA 1.0.2
+
+### Bug fixes
+
+- [`nadia_result()`](https://sciordia.github.io/NADIA/reference/nadia_result.md)
+  no longer fails on a `.nadia` file whose analysis was run through
+  [`do.call()`](https://rdrr.io/r/base/do.call.html) with the function
+  object.
+
 ## NADIA 0.99.2
 
 Changes made in response to the Bioconductor review
