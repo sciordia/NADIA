@@ -430,7 +430,7 @@ nadia_preprocessing <- function(db) {
   class(out) <- c(type, "proteomics_data", "list")
 
   cl <- db$calls$call[db$calls$step == "preprocess"]
-  if (length(cl) > 0) attr(out, "nadia_call") <- str2lang(cl[1])
+  if (length(cl) > 0) attr(out, "nadia_call") <- .db_parse_call(cl[1])
   if (nrow(db$source_files) > 0) attr(out, "nadia_source") <- db$source_files
 
   out
@@ -599,7 +599,7 @@ nadia_result <- function(db) {
   # Files written before 0.99.2 stored the comparisons among the parameters
   pars$comparisons <- NULL
   cl   <- db$calls$call[db$calls$step == "process"]
-  if (length(cl) > 0) pars$call <- str2lang(cl[1])
+  if (length(cl) > 0) pars$call <- .db_parse_call(cl[1])
 
   comparisons <- .db_deserialize_step(db$parameters, "result")$comparisons %||%
     unique(as.character(db$DEPs_results$Comparison))
@@ -719,6 +719,19 @@ nadia_deps_with_clusters <- function(db,
                         significant_only)
 }
 
+#' Parse a stored call, or keep it as text
+#'
+#' Files written before 1.0.2 joined the lines of a deparsed call with spaces,
+#' which leaves a call carrying a function body (one recorded under
+#' `do.call(f, ...)`) unparsable. Such a call is returned as the text it was
+#' stored as, so that the rest of the file can still be read.
+#'
+#' @param v A single string.
+#' @return A call (or name), or `v` itself.
+#' @keywords internal
+#' @noRd
+.db_parse_call <- function(v) tryCatch(str2lang(v), error = function(e) v)
+
 #' Turn the stored parameters of one step back into a list
 #'
 #' @param pars A `parameters` table.
@@ -737,7 +750,7 @@ nadia_deps_with_clusters <- function(db,
       p$type[i],
       null      = NULL,
       json      = tryCatch(jsonlite::fromJSON(v), error = function(e) v),
-      call      = tryCatch(str2lang(v), error = function(e) v),
+      call      = .db_parse_call(v),
       factor    = tryCatch({
                     f <- jsonlite::fromJSON(v)
                     factor(f$values, levels = f$levels, ordered = isTRUE(f$ordered))
