@@ -439,6 +439,66 @@ volcanoes_all[["D-A"]]
 volcanoes_all[["D-B"]]
 ```
 
+## Exploring individual protein abundance
+
+A point in a volcano plot summarizes twelve measurements in two numbers.
+`protein_abundance_highchart()` displays the abundance profile of an individual
+protein, identified by its accession or gene name, and highlights imputed
+values. In the example below, abundance values for `frmB` were missing in two
+samples prior to imputation.
+
+::: {.interactive-chart-compact .volcano-chart}
+
+```{r protein-profile}
+profile <- protein_abundance_highchart(
+  res,
+  "frmB",
+  comparison = "B-A",
+  height = 420
+)
+
+prepare_vignette_highchart(profile)
+```
+
+:::
+
+Each point represents an individual sample, with samples grouped by condition.
+The two conditions specified by `comparison` are highlighted by background
+shading, with the numerator (`B`) in red and the reference (`A`) in blue,
+consistent with the volcano plot. Imputed values are represented by diamonds.
+
+Setting `assay = "norm"` displays normalized abundances, with missing values
+shown as gaps, whereas `assay = "observed"` displays log2-transformed raw
+intensities.
+
+Setting `view = "boxplot"` summarizes protein abundances by condition.
+Enabling `show_significance = TRUE` adds a significance bracket for each
+comparison included in the analysis, with asterisks indicating the level of
+statistical significance based on the adjusted p-value. Adjusted p-values
+are retrieved directly from `res$DEPs_results` without recalculation.
+
+::: {.interactive-chart-compact .volcano-chart}
+
+```{r protein-profile-boxplot}
+profile_box <- protein_abundance_highchart(
+  res,
+  "frmB",
+  view = "boxplot",
+  comparison = "B-A",
+  show_significance = TRUE,
+  height = 420
+)
+
+prepare_vignette_highchart(profile_box)
+```
+
+:::
+
+The whiskers span the full range of abundance values within each condition.
+Given the small number of replicates per condition (four in this example),
+the outlier detection rule used by `boxplot_highchart_list()` is omitted to
+avoid overinterpreting individual measurements as potential outliers.
+
 # Boxplots of sample distributions
 
 Sample-level boxplots provide a compact quality-control view of the intensity

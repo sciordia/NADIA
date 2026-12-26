@@ -835,15 +835,10 @@ write_nadia <- function(file,
 
   if (!is.null(result)) {
     all_assays <- SummarizedExperiment::assayNames(result$se_proc)
-    norm_name  <- result$parameters$norm_method
-    if (!norm_name %in% all_assays) norm_name <- "log2"
-
-    imp_name <- setdiff(all_assays, c("raw", "log2", norm_name, "BERT"))
-    imp_name <- if (length(imp_name) > 0) imp_name[1] else NA_character_
-
-    # The assay imputation actually started from: batch correction, when used,
-    # replaces the normalized assay as the input.
-    imp_from <- if ("BERT" %in% all_assays) "BERT" else norm_name
+    roles      <- .assay_roles(result)
+    norm_name  <- roles$norm
+    imp_name   <- roles$imputed
+    imp_from   <- roles$input
 
     extra <- setdiff(intersect(c(norm_name, "BERT"), all_assays), "log2")
 
@@ -873,11 +868,6 @@ write_nadia <- function(file,
   if (!is.null(result)) {
     tables$de_results <- .db_de_results(result)
     if (!is.na(imp_name) && identical(imp_store, "delta")) {
-      imp_from <- if ("BERT" %in% SummarizedExperiment::assayNames(result$se_proc)) {
-        "BERT"
-      } else {
-        norm_name
-      }
       tables$imputed_values <- .db_imputed_values(result, imp_from, imp_name)
     }
     tables$masks <- .db_masks(result)

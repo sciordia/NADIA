@@ -493,6 +493,45 @@
 
 
 # =============================================================================
+# The assays of a processing result
+# =============================================================================
+
+#' Which assay of a processing result plays which role
+#'
+#' A result of [process_proteomics()] does not label its assays: their names are
+#' the methods that produced them. This is the one place that works the roles
+#' out, used both by [write_nadia()] and by the plots that need to know which
+#' cells were imputed.
+#'
+#' * `norm`: the normalized assay, named after `norm_method`; `"log2"` when the
+#'   method was `"log2"`, which adds no assay of its own.
+#' * `input`: the assay imputation started from. Batch correction, when used,
+#'   replaces the normalized assay here, so it is `"BERT"` in that case.
+#' * `imputed`: the assay imputation added (`NA` if there is none). It is the
+#'   one the differential analysis was run on.
+#'
+#' The cells imputation filled are therefore those missing in `input` and
+#' present in `imputed`.
+#'
+#' @param result A `proteomics_result`.
+#' @return A list with the names `norm`, `input` and `imputed`.
+#' @keywords internal
+#' @noRd
+.assay_roles <- function(result) {
+  all_assays <- SummarizedExperiment::assayNames(result$se_proc)
+  norm <- result$parameters$norm_method
+  if (is.null(norm) || !norm %in% all_assays) norm <- "log2"
+
+  imputed <- setdiff(all_assays, c("raw", "log2", norm, "BERT"))
+  imputed <- if (length(imputed) > 0) imputed[1] else NA_character_
+
+  list(norm    = norm,
+       input   = if ("BERT" %in% all_assays) "BERT" else norm,
+       imputed = imputed)
+}
+
+
+# =============================================================================
 # Shared by the four preprocessing functions
 # =============================================================================
 

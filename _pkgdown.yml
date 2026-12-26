@@ -154,10 +154,11 @@ reference:
 
 - title: Interactive figures
   desc: >
-    Highcharts volcano plots, boxplots and PCA. Each returns a named list, one
-    entry per comparison or mode.
+    Highcharts volcano plots, boxplots and PCA, each returning a named list with
+    one entry per comparison or mode, and the abundance profile of one protein.
   contents:
   - volcano_highchart_list
+  - protein_abundance_highchart
   - boxplot_highchart_list
   - pca_highchart_list
   - build_pca_scores
