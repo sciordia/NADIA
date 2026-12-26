@@ -839,7 +839,7 @@ process_proteomics <- function(
       # caller can pass: a `covariate_df` is a whole data frame, and a
       # `comparisons` vector may have been resolved from `control`. Without the
       # call, a result cannot be reproduced from its own record.
-      call = match.call()
+      call = .named_call(match.call(), "process_proteomics")
     )
   )
 

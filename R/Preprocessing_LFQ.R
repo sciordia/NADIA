@@ -390,7 +390,7 @@ preprocess_lfq <- function(
     protein_quant = as.data.frame(protein_QUANT)
   )
   class(result) <- c("lfq_data", "proteomics_data", "list")
-  result <- .nadia_stamp(result, match.call(),
+  result <- .nadia_stamp(result, .named_call(match.call(), "preprocess_lfq"),
                          c(report = file_path, annotation = annot_path))
   return(result)
 }

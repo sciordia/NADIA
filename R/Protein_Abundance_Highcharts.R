@@ -108,7 +108,7 @@
 #'
 #' @param x A `proteomics_result` or a `nadia_db`.
 #' @param protein Protein identifier or gene name (see `.pa_find_protein()`).
-#' @param assay `"imputed"`, `"norm"` or `"observed"`.
+#' @param assay `"imputed"`, `"norm"`, `"corrected"` or `"observed"`.
 #' @param scale `"log2"` or `"linear"` (`2^value`).
 #' @param condition_order Conditions to show, in order; `NULL` for all, in the
 #'   order of the condition factor.
@@ -116,7 +116,9 @@
 #'   * `protein`, `gene`, `label` (the gene if there is one, else the
 #'     identifier: what `{protein}` stands for in a title);
 #'   * `assay` (the argument), `assay_name` (the assay in the object) and
-#'     `measure` (`"Observed"`, `"Normalized"` or `"Imputed"`);
+#'     `measure` (`"Observed"`, `"Normalized"`, `"Corrected"` or
+#'     `"Imputed"`), and `corrected` (whether the analysis was
+#'     batch-corrected);
 #'   * `samples`: one row per sample in drawing order, with `Sample`,
 #'     `Condition`, `Replicate`, `Value` (on the requested scale, `NA` when
 #'     missing) and `Imputed`;
@@ -126,7 +128,8 @@
 #'     of each, `NA` when not recognized.
 #' @keywords internal
 #' @noRd
-.pa_data <- function(x, protein, assay = c("imputed", "norm", "observed"),
+.pa_data <- function(x, protein,
+                     assay = c("imputed", "norm", "corrected", "observed"),
                      scale = c("log2", "linear"), condition_order = NULL) {
   assay <- match.arg(assay)
   scale <- match.arg(scale)
@@ -137,9 +140,14 @@
   id <- .pa_find_protein(se, protein)
 
   assay_name <- switch(assay,
-    imputed  = roles$imputed,
-    norm     = roles$norm,
-    observed = "log2")
+    imputed   = roles$imputed,
+    norm      = roles$norm,
+    corrected = roles$corrected,
+    observed  = "log2")
+  if (assay == "corrected" && is.na(assay_name)) {
+    stop("The analysis has no batch correction: use assay = \"norm\".",
+         call. = FALSE)
+  }
   if (is.na(assay_name) ||
       !assay_name %in% SummarizedExperiment::assayNames(se)) {
     stop("The analysis has no ", assay, " assay.", call. = FALSE)
@@ -215,7 +223,8 @@
        assay       = assay,
        assay_name  = assay_name,
        measure     = c(imputed = "Imputed", norm = "Normalized",
-                       observed = "Observed")[[assay]],
+                       corrected = "Corrected", observed = "Observed")[[assay]],
+       corrected   = !is.na(roles$corrected),
        scale       = scale,
        samples     = samples,
        conditions  = condition_order,
@@ -470,7 +479,9 @@
 #'   the filtering before normalization are not part of the analysis.
 #' @param assay Values shown: `"imputed"` (default), the matrix the
 #'   differential analysis was run on; `"norm"`, the normalized matrix with its
-#'   gaps; or `"observed"`, the log2 of the raw intensities.
+#'   gaps; `"corrected"`, the batch-corrected matrix imputation started from
+#'   (only after batch correction), with its gaps; or `"observed"`, the log2 of
+#'   the raw intensities.
 #' @param view `"samples"` (one point per sample) or `"boxplot"` (one box per
 #'   condition).
 #' @param scale `"log2"`, the values as stored, or `"linear"`, `2^value`.
@@ -511,14 +522,16 @@
 #'   gene name (or the identifier if there is none) and `{comparison}` by
 #'   `comparison`.
 #' @param x_title,y_title Axis titles; `NULL` for `"Sample"` or `"Condition"`
-#'   and `"<Imputed|Normalized|Observed> intensity (log2)"`.
+#'   and `"<Imputed|Normalized|Corrected|Observed> intensity (log2)"`.
 #' @param height Chart height in pixels; `NULL` for the default.
 #'
 #' @details
 #' **Imputed values** are the cells that were missing in the matrix imputation
 #' started from (the normalized one, or the batch-corrected one when batch
 #' correction was used) and have a value in the imputed matrix. They are
-#' marked in the `"imputed"` view only; the other two have none. Missing
+#' marked in the `"imputed"` view only; the others have none. The measured
+#' points are labelled `"Corrected"` in the imputed view of a batch-corrected
+#' analysis, since they are then the corrected values. Missing
 #' values are not drawn, but in the sample view the sample keeps its place.
 #'
 #' **Boxes** are drawn for conditions with at least two values, imputed ones
@@ -561,7 +574,7 @@
 protein_abundance_highchart <- function(
     x,
     protein,
-    assay = c("imputed", "norm", "observed"),
+    assay = c("imputed", "norm", "corrected", "observed"),
     view = c("samples", "boxplot"),
     scale = c("log2", "linear"),
     comparison = NULL,
@@ -691,7 +704,14 @@ protein_abundance_highchart <- function(
     }
   }
 
-  measure_name <- if (assay == "observed") "Observed" else "Normalized"
+  # The name of the measured (not imputed) points: in the imputed view they
+  # come from the matrix imputation started from, the corrected one after
+  # batch correction.
+  measure_name <- switch(assay,
+    observed  = "Observed",
+    corrected = "Corrected",
+    norm      = "Normalized",
+    imputed   = if (d$corrected) "Corrected" else "Normalized")
   if (length(regular) > 0) {
     series[[length(series) + 1L]] <- list(
       type = "scatter", name = measure_name, data = regular,

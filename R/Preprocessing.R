@@ -543,7 +543,9 @@ preprocess_spectronaut <- function(
   )
 
   class(result) <- c("spectronaut_data", "proteomics_data", "list")
-  result <- .nadia_stamp(result, match.call(), c(report = file_path))
+  result <- .nadia_stamp(result,
+                         .named_call(match.call(), "preprocess_spectronaut"),
+                         c(report = file_path))
   return(result)
 }
 

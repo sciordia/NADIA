@@ -411,3 +411,70 @@ test_that("a file written before the masks were stored still reads", {
     expect_named(S4Vectors::metadata(back$se_proc), c("condition", "label"))
     expect_identical(back$DEPs_results, x$res$DEPs_results)
 })
+
+
+# -----------------------------------------------------------------------------
+# The recorded calls
+# -----------------------------------------------------------------------------
+
+test_that("an ordinary call is kept exactly, on one line", {
+    skip_if_no_duckdb()
+    x    <- local_nadia()
+    db   <- read_nadia(x$file)
+    back <- nadia_result(db)
+    expect_identical(back$parameters$call, x$res$parameters$call)
+    expect_false(grepl("\n", db$calls$call[db$calls$step == "process"]))
+
+    long <- quote(process_proteomics(preprocessing = nadia_dia,
+        norm_method = "cycloess", imp_method = "combo", verbose = FALSE))
+    expect_false(grepl("\n", NADIA:::.db_deparse(long)))
+})
+
+test_that("a call made through do.call() with the function object reads back", {
+    skip_if_no_duckdb()
+    data(nadia_dia, package = "NADIA", envir = environment())
+    res <- suppressMessages(do.call(process_proteomics,
+        list(quote(nadia_dia), verbose = FALSE)))
+    # The function is recorded by its name, not by its body.
+    expect_identical(res$parameters$call[[1]], as.name("process_proteomics"))
+
+    f <- withr::local_tempfile(fileext = ".nadia")
+    suppressMessages(write_nadia(f, nadia_dia, res, verbose = FALSE))
+    back <- nadia_result(read_nadia(f))
+    expect_identical(back$parameters$call, res$parameters$call)
+})
+
+test_that("a call that carries a function body is stored so it parses back", {
+    fun <- function(x) {
+        a <- 1
+        if (x) a
+    }
+    cl <- as.call(list(fun, x = TRUE))
+    expect_error(str2lang(paste(deparse(cl), collapse = " ")))
+    expect_true(is.call(NADIA:::.db_parse_call(NADIA:::.db_deparse(cl))))
+    expect_identical(NADIA:::.named_call(cl, "fun"), quote(fun(x = TRUE)))
+})
+
+test_that("a file whose stored call does not parse is still read", {
+    skip_if_no_duckdb()
+    x <- local_nadia()
+    # As written before 1.1.2 for a call holding a function body.
+    fun <- function(x) {
+        a <- 1
+        if (x) a
+    }
+    broken <- paste(deparse(as.call(list(fun, x = TRUE))), collapse = " ")
+    con <- DBI::dbConnect(duckdb::duckdb(), x$file)
+    DBI::dbExecute(con, "UPDATE nadia_calls SET call = ? WHERE step = 'process'",
+                   params = list(broken))
+    DBI::dbDisconnect(con, shutdown = TRUE)
+
+    back <- nadia_result(read_nadia(x$file))
+    expect_identical(back$parameters$call, broken)
+    expect_identical(back$DEPs_results, x$res$DEPs_results)
+
+    # Written again, the text survives as the same text.
+    f2 <- withr::local_tempfile(fileext = ".nadia")
+    suppressMessages(write_nadia(f2, x$pre, back, verbose = FALSE))
+    expect_identical(nadia_result(read_nadia(f2))$parameters$call, broken)
+})

@@ -431,7 +431,8 @@ preprocess_diann <- function(
   )
 
   class(result) <- c("diann_data", "proteomics_data", "list")
-  result <- .nadia_stamp(result, match.call(), c(report = file_path))
+  result <- .nadia_stamp(result, .named_call(match.call(), "preprocess_diann"),
+                         c(report = file_path))
   return(result)
 }
 

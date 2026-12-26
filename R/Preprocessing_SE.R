@@ -265,7 +265,7 @@ preprocess_se <- function(
     protein_quant = protein_QUANT
   )
   class(result) <- c("se_data", "proteomics_data", "list")
-  .nadia_stamp(result, match.call())
+  .nadia_stamp(result, .named_call(match.call(), "preprocess_se"))
 }
 
 # =============================================================================

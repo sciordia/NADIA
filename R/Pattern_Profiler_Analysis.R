@@ -1050,7 +1050,7 @@ pattern_profiler_analysis <- function(se_proc,
     # Mfuzz clustering is stochastic: its result depends on the caller's RNG,
     # `n_starts`, `c_range` and the filtering arguments. The call records all
     # but the first, which the caller fixes with set.seed().
-    call = match.call()
+    call = .named_call(match.call(), "pattern_profiler_analysis")
   )
 
   class(result) <- c("pattern_profiler_result", "list")

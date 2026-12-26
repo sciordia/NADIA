@@ -146,6 +146,20 @@
 # Serializing parameters and schemas
 # =============================================================================
 
+#' Deparse a call (or any value) to one string that parses back
+#'
+#' The lines of `deparse()` are joined with newlines, not spaces: a call that
+#' carries a function body (as `match.call()` gives under `do.call(f, ...)` with
+#' the function object) deparses to several statements, and joining them with
+#' spaces makes the text unparsable. `deparse1()` cuts at 500 characters rather
+#' than 60, so an ordinary call still fits on one line.
+#'
+#' @param x The value.
+#' @return A single string.
+#' @keywords internal
+#' @noRd
+.db_deparse <- function(x) deparse1(x, collapse = "\n")
+
 #' Turn an arbitrary argument into a text value plus a type tag
 #'
 #' Parameters range from a single number to a nested list (`method_args`) or an
@@ -161,7 +175,7 @@
     return(list(value = NA_character_, type = "null"))
   }
   if (is.call(x) || is.name(x) || is.function(x)) {
-    return(list(value = paste(deparse(x), collapse = " "), type = "call"))
+    return(list(value = .db_deparse(x), type = "call"))
   }
   if (is.factor(x)) {
     return(list(
@@ -829,7 +843,7 @@ write_nadia <- function(file,
   # ---------------------------------------------------------------------------
   # Which assays exist, and how the imputed one is stored
   # ---------------------------------------------------------------------------
-  norm_name <- imp_name <- NA_character_
+  norm_name <- imp_name <- corr_name <- NA_character_
   extra     <- character(0)
   imp_store <- "none"
 
@@ -837,6 +851,7 @@ write_nadia <- function(file,
     all_assays <- SummarizedExperiment::assayNames(result$se_proc)
     roles      <- .assay_roles(result)
     norm_name  <- roles$norm
+    corr_name  <- roles$corrected
     imp_name   <- roles$imputed
     imp_from   <- roles$input
 
@@ -889,12 +904,12 @@ write_nadia <- function(file,
 
   calls <- list()
   cl <- attr(preprocessing, "nadia_call")
-  if (!is.null(cl)) calls$preprocess <- paste(deparse(cl), collapse = " ")
+  if (!is.null(cl)) calls$preprocess <- .db_deparse(cl)
   if (!is.null(result$parameters$call)) {
-    calls$process <- paste(deparse(result$parameters$call), collapse = " ")
+    calls$process <- .db_deparse(result$parameters$call)
   }
   if (!is.null(pattern_profiler$call)) {
-    calls$pattern_profiler <- paste(deparse(pattern_profiler$call), collapse = " ")
+    calls$pattern_profiler <- .db_deparse(pattern_profiler$call)
   }
   # Built column by column rather than from the list, so that a run with no
   # recorded calls still produces a two-column table with no rows instead of a
@@ -941,6 +956,9 @@ write_nadia <- function(file,
     n_samples          = as.character(nrow(tables$samples)),
     n_proteins         = as.character(nrow(tables$proteins)),
     norm_assay         = norm_name,
+    # The batch-corrected assay (NA without batch correction); when present it
+    # is also the one imputation started from
+    corrected_assay    = corr_name,
     imputed_assay      = imp_name,
     imputation_storage = imp_store,
     has_processing     = as.character(!is.null(result)),
@@ -1068,7 +1086,7 @@ nadia_add_pattern_profiler <- function(file, pattern_profiler,
     DBI::dbExecute(con, "DELETE FROM nadia_calls WHERE step = 'pattern_profiler'")
     DBI::dbAppendTable(con, "nadia_calls", data.frame(
       step = "pattern_profiler",
-      call = paste(deparse(pattern_profiler$call), collapse = " "),
+      call = .db_deparse(pattern_profiler$call),
       stringsAsFactors = FALSE))
   }
   DBI::dbExecute(con,

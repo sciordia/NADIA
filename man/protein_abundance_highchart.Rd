@@ -7,7 +7,7 @@
 protein_abundance_highchart(
   x,
   protein,
-  assay = c("imputed", "norm", "observed"),
+  assay = c("imputed", "norm", "corrected", "observed"),
   view = c("samples", "boxplot"),
   scale = c("log2", "linear"),
   comparison = NULL,
@@ -50,7 +50,9 @@ the filtering before normalization are not part of the analysis.}
 
 \item{assay}{Values shown: \code{"imputed"} (default), the matrix the
 differential analysis was run on; \code{"norm"}, the normalized matrix with its
-gaps; or \code{"observed"}, the log2 of the raw intensities.}
+gaps; \code{"corrected"}, the batch-corrected matrix imputation started from
+(only after batch correction), with its gaps; or \code{"observed"}, the log2 of
+the raw intensities.}
 
 \item{view}{\code{"samples"} (one point per sample) or \code{"boxplot"} (one box per
 condition).}
@@ -113,7 +115,7 @@ gene name (or the identifier if there is none) and \code{{comparison}} by
 \code{comparison}.}
 
 \item{x_title, y_title}{Axis titles; \code{NULL} for \code{"Sample"} or \code{"Condition"}
-and \code{"<Imputed|Normalized|Observed> intensity (log2)"}.}
+and \code{"<Imputed|Normalized|Corrected|Observed> intensity (log2)"}.}
 
 \item{height}{Chart height in pixels; \code{NULL} for the default.}
 }
@@ -138,7 +140,9 @@ calls to this function to reproduce its charts in R.
 \strong{Imputed values} are the cells that were missing in the matrix imputation
 started from (the normalized one, or the batch-corrected one when batch
 correction was used) and have a value in the imputed matrix. They are
-marked in the \code{"imputed"} view only; the other two have none. Missing
+marked in the \code{"imputed"} view only; the others have none. The measured
+points are labelled \code{"Corrected"} in the imputed view of a batch-corrected
+analysis, since they are then the corrected values. Missing
 values are not drawn, but in the sample view the sample keeps its place.
 
 \strong{Boxes} are drawn for conditions with at least two values, imputed ones

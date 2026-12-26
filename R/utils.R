@@ -505,8 +505,10 @@
 #'
 #' * `norm`: the normalized assay, named after `norm_method`; `"log2"` when the
 #'   method was `"log2"`, which adds no assay of its own.
-#' * `input`: the assay imputation started from. Batch correction, when used,
-#'   replaces the normalized assay here, so it is `"BERT"` in that case.
+#' * `corrected`: the batch-corrected assay, `"BERT"` whatever the algorithm
+#'   (`NA` without batch correction).
+#' * `input`: the assay imputation started from: the corrected one after batch
+#'   correction, the normalized one otherwise.
 #' * `imputed`: the assay imputation added (`NA` if there is none). It is the
 #'   one the differential analysis was run on.
 #'
@@ -514,7 +516,7 @@
 #' present in `imputed`.
 #'
 #' @param result A `proteomics_result`.
-#' @return A list with the names `norm`, `input` and `imputed`.
+#' @return A list with the names `norm`, `corrected`, `input` and `imputed`.
 #' @keywords internal
 #' @noRd
 .assay_roles <- function(result) {
@@ -525,9 +527,12 @@
   imputed <- setdiff(all_assays, c("raw", "log2", norm, "BERT"))
   imputed <- if (length(imputed) > 0) imputed[1] else NA_character_
 
-  list(norm    = norm,
-       input   = if ("BERT" %in% all_assays) "BERT" else norm,
-       imputed = imputed)
+  corrected <- if ("BERT" %in% all_assays) "BERT" else NA_character_
+
+  list(norm      = norm,
+       corrected = corrected,
+       input     = if (is.na(corrected)) norm else corrected,
+       imputed   = imputed)
 }
 
 
@@ -741,6 +746,22 @@
 .score_label <- function(df, column) {
   lab <- attr(df, "nadia_labels")[column]
   if (length(lab) == 1 && !is.na(lab) && nzchar(lab)) unname(lab) else "Score"
+}
+
+#' Name the function of a recorded call
+#'
+#' Under `do.call(f, ...)` with the function object rather than its name,
+#' `match.call()` puts the whole function in the call, so a record of it starts
+#' with the function's body. The name is put back in its place.
+#'
+#' @param call A call, normally `match.call()`.
+#' @param name The name of the function.
+#' @return `call`, with `name` as its function when it held a function object.
+#' @keywords internal
+#' @noRd
+.named_call <- function(call, name) {
+  if (is.call(call) && is.function(call[[1]])) call[[1]] <- as.name(name)
+  call
 }
 
 #' Record where an object came from

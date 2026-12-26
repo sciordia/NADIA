@@ -29,8 +29,8 @@ test_that("the assay roles are the ones write_nadia() records", {
     skip_if_not_installed("duckdb")
     res <- local_result()
     roles <- NADIA:::.assay_roles(res)
-    expect_identical(roles, list(norm = "cycloess", input = "cycloess",
-                                 imputed = "Impseqrob_min"))
+    expect_identical(roles, list(norm = "cycloess", corrected = NA_character_,
+                                 input = "cycloess", imputed = "Impseqrob_min"))
 
     f <- withr::local_tempfile(fileext = ".nadia")
     data(nadia_dia, package = "NADIA", envir = environment())
@@ -38,6 +38,7 @@ test_that("the assay roles are the ones write_nadia() records", {
     db <- read_nadia(f)
     expect_identical(db$meta[["norm_assay"]], roles$norm)
     expect_identical(db$meta[["imputed_assay"]], roles$imputed)
+    expect_true(is.na(db$meta[["corrected_assay"]]))
 })
 
 test_that("a .nadia file gives exactly the data of the result in memory", {
@@ -133,6 +134,40 @@ test_that("after batch correction, imputation starts from the BERT assay", {
     d  <- NADIA:::.pa_data(res, id)
     bert <- SummarizedExperiment::assay(res$se_proc, "BERT")[id, ]
     expect_identical(d$samples$Imputed, unname(is.na(bert)))
+})
+
+test_that("assay = \"corrected\" shows the batch-corrected matrix", {
+    skip_if_not_installed("BERT")
+    data(nadia_dia, package = "NADIA")
+    md  <- nadia_dia$metadata
+    cov <- data.frame(Column = md$Coding,
+                      Batch  = ifelse(md$R.Replicate <= 2, "b1", "b2"))
+    res <- local_result(covariate_df = cov, batch_correct = TRUE)
+    roles <- NADIA:::.assay_roles(res)
+    expect_identical(roles$corrected, "BERT")
+    expect_identical(roles$input, "BERT")
+
+    id   <- protein_with_imputation(res)
+    d    <- NADIA:::.pa_data(res, id, assay = "corrected")
+    bert <- unname(SummarizedExperiment::assay(res$se_proc, "BERT")[id, ])
+    bert[!is.finite(bert)] <- NA_real_
+    expect_identical(d$assay_name, "BERT")
+    expect_identical(d$measure, "Corrected")
+    expect_true(d$corrected)
+    expect_identical(d$samples$Value, bert)
+    # Like the normalized matrix, it keeps its gaps: nothing is marked.
+    expect_true(anyNA(d$samples$Value))
+    expect_false(any(d$samples$Imputed))
+
+    skip_if_not_installed("duckdb")
+    f <- withr::local_tempfile(fileext = ".nadia")
+    suppressMessages(write_nadia(f, nadia_dia, res, verbose = FALSE))
+    db <- read_nadia(f)
+    expect_identical(db$meta[["corrected_assay"]], "BERT")
+    for (a in c("imputed", "corrected")) {
+        expect_identical(NADIA:::.pa_data(db, id, assay = a),
+                         NADIA:::.pa_data(res, id, assay = a), info = a)
+    }
 })
 
 test_that("a model-based imputation stored whole still marks its cells", {
@@ -455,6 +490,31 @@ test_that("a .nadia file draws the same chart", {
                      do.call(protein_abundance_highchart, c(list(res), args))$x$hc_opts)
 })
 
+test_that("after batch correction the measured points are the corrected ones", {
+    skip_if_not_installed("highcharter")
+    skip_if_not_installed("BERT")
+    data(nadia_dia, package = "NADIA")
+    md  <- nadia_dia$metadata
+    cov <- data.frame(Column = md$Coding,
+                      Batch  = ifelse(md$R.Replicate <= 2, "b1", "b2"))
+    res <- local_result(covariate_df = cov, batch_correct = TRUE)
+    id  <- protein_with_imputation(res)
+
+    hc <- protein_abundance_highchart(res, id, assay = "corrected")
+    expect_identical(hc$x$hc_opts$yAxis$title$text,
+                     "Corrected intensity (log\u2082)")
+    expect_length(series_named(hc, "Corrected"), 1)
+    expect_length(series_named(hc, "Imputed"), 0)
+
+    # In the imputed view the measured values come from the corrected matrix.
+    hc <- protein_abundance_highchart(res, id)
+    expect_identical(hc$x$hc_opts$yAxis$title$text,
+                     "Imputed intensity (log\u2082)")
+    expect_length(series_named(hc, "Corrected"), 1)
+    expect_length(series_named(hc, "Normalized"), 0)
+    expect_length(series_named(hc, "Imputed"), 1)
+})
+
 test_that("bad arguments fail before anything is drawn", {
     skip_if_not_installed("highcharter")
     res <- local_result()
@@ -467,6 +527,9 @@ test_that("bad arguments fail before anything is drawn", {
     expect_error(protein_abundance_highchart(res, "ALB", show_ns = NA),
                  "TRUE or FALSE")
     expect_error(protein_abundance_highchart(res, "ALB", imputed_symbol = "star"))
+    # Without batch correction there is no corrected matrix: say what to use.
+    expect_error(protein_abundance_highchart(res, "ALB", assay = "corrected"),
+                 "no batch correction: use assay = \"norm\"", fixed = TRUE)
 })
 
 test_that("names are escaped in labels and tooltips", {
