@@ -1323,7 +1323,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.1.1      BiocStyle_2.42.0
+#> [1] NADIA_1.1.2      BiocStyle_2.42.1
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] SummarizedExperiment_1.44.1 gtable_0.3.6               
@@ -1336,7 +1336,7 @@ sessionInfo()
 #> [15] DEoptimR_1.2-2              cluster_2.1.8.3            
 #> [17] pkgconfig_2.0.3             Matrix_1.7-6               
 #> [19] RColorBrewer_1.1-3          S7_1.0.1                   
-#> [21] desc_1.4.3                  S4Vectors_0.52.1           
+#> [21] desc_1.4.3                  S4Vectors_0.52.2           
 #> [23] lifecycle_1.0.5             farver_2.1.2               
 #> [25] compiler_4.6.2              stringr_1.6.0              
 #> [27] textshaping_1.1.0           statmod_1.5.3              

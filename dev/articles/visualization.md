@@ -1587,7 +1587,7 @@ sessionInfo()
 #> [1] tcltk     stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.1.1        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.0  
+#> [1] NADIA_1.1.2        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.1  
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                 magrittr_2.0.5             
@@ -1614,7 +1614,7 @@ sessionInfo()
 #>  [64] norm_1.0-11.1               circlize_0.4.18             pillar_1.11.1              
 #>  [67] BiocManager_1.30.28         MatrixGenerics_1.26.0       tkWidgets_1.92.0           
 #>  [70] foreach_1.5.2               stats4_4.6.2                pcaPP_2.0-7                
-#>  [73] generics_0.1.4              S4Vectors_0.52.1            ggplot2_4.0.5              
+#>  [73] generics_0.1.4              S4Vectors_0.52.2            ggplot2_4.0.5              
 #>  [76] scales_1.4.0                class_7.3-24                glue_1.8.1                 
 #>  [79] tools_4.6.2                 dendextend_1.19.1           robustbase_0.99-7          
 #>  [82] fs_2.1.0                    mvtnorm_1.5-0               grid_4.6.2                 

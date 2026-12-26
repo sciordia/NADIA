@@ -1,5 +1,19 @@
 # Changelog
 
+## NADIA 1.1.2
+
+### New features
+
+- [`protein_abundance_highchart()`](https://sciordia.github.io/NADIA/dev/reference/protein_abundance_highchart.md)
+  gains `assay = "corrected"`, the batch-corrected matrix.
+
+### Bug fixes
+
+- [`nadia_result()`](https://sciordia.github.io/NADIA/dev/reference/nadia_result.md)
+  no longer fails on a `.nadia` file whose analysis was run through
+  [`do.call()`](https://rdrr.io/r/base/do.call.html) with the function
+  object.
+
 ## NADIA 1.1.1
 
 ### New features

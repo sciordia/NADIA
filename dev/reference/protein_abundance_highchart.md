@@ -19,7 +19,7 @@ calls to this function to reproduce its charts in R.
 protein_abundance_highchart(
   x,
   protein,
-  assay = c("imputed", "norm", "observed"),
+  assay = c("imputed", "norm", "corrected", "observed"),
   view = c("samples", "boxplot"),
   scale = c("log2", "linear"),
   comparison = NULL,
@@ -73,8 +73,10 @@ protein_abundance_highchart(
 - assay:
 
   Values shown: `"imputed"` (default), the matrix the differential
-  analysis was run on; `"norm"`, the normalized matrix with its gaps; or
-  `"observed"`, the log2 of the raw intensities.
+  analysis was run on; `"norm"`, the normalized matrix with its gaps;
+  `"corrected"`, the batch-corrected matrix imputation started from
+  (only after batch correction), with its gaps; or `"observed"`, the
+  log2 of the raw intensities.
 
 - view:
 
@@ -178,7 +180,7 @@ protein_abundance_highchart(
 - x_title, y_title:
 
   Axis titles; `NULL` for `"Sample"` or `"Condition"` and
-  `"<Imputed|Normalized|Observed> intensity (log2)"`.
+  `"<Imputed|Normalized|Corrected|Observed> intensity (log2)"`.
 
 - height:
 
@@ -193,7 +195,9 @@ A `highchart` object.
 **Imputed values** are the cells that were missing in the matrix
 imputation started from (the normalized one, or the batch-corrected one
 when batch correction was used) and have a value in the imputed matrix.
-They are marked in the `"imputed"` view only; the other two have none.
+They are marked in the `"imputed"` view only; the others have none. The
+measured points are labelled `"Corrected"` in the imputed view of a
+batch-corrected analysis, since they are then the corrected values.
 Missing values are not drawn, but in the sample view the sample keeps
 its place.
 

@@ -1111,7 +1111,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.1.1      BiocStyle_2.42.0
+#> [1] NADIA_1.1.2      BiocStyle_2.42.1
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] DBI_1.4.0                   Rdpack_2.6.6               
@@ -1154,7 +1154,7 @@ sessionInfo()
 #>  [75] BiocManager_1.30.28         MatrixGenerics_1.26.0      
 #>  [77] foreach_1.5.2               stats4_4.6.2               
 #>  [79] reformulas_0.4.4            pcaPP_2.0-7                
-#>  [81] generics_0.1.4              S4Vectors_0.52.1           
+#>  [81] generics_0.1.4              S4Vectors_0.52.2           
 #>  [83] ggplot2_4.0.5               scales_1.4.0               
 #>  [85] minqa_1.2.8                 xtable_1.8-8               
 #>  [87] glue_1.8.1                  janitor_2.2.1              
