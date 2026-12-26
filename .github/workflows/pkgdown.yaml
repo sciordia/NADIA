@@ -56,6 +56,10 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       PKGDOWN_DEV_MODE: ${{ startsWith(github.ref_name, 'RELEASE_') && 'release' || 'devel' }}
       SITE_DIR: ${{ startsWith(github.ref_name, 'RELEASE_') && 'docs' || 'docs/dev' }}
+      # pak maps R 4.6 to Bioconductor 3.23, whose BiocParallel 1.46.0 no
+      # longer compiles against BH 1.93.0-1 (BiocParallel#290, fixed in 1.48.1).
+      # 3.24 is also the release NADIA is published in.
+      R_BIOC_VERSION: "3.24"
     permissions:
       contents: write
     steps:
