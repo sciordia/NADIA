@@ -4,7 +4,7 @@
 #
 # One protein, every sample: a point per sample, or a box per condition with
 # its points, marking the values imputation filled in. It is the profile NADIA
-# IRIS shows next to its volcano ("Perfil de abundancia"), and the definitions
+# IRIS shows next to its volcano plot, and the definitions
 # below follow that viewer so that the code it generates draws the same chart.
 #
 # The file is in two layers. The data layer (.pa_*) extracts and computes

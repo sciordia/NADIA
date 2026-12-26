@@ -2,12 +2,8 @@
 
 ## New features
 
-* `protein_abundance_highchart()` draws the intensities of one protein in every
-  sample, as points per sample or as boxes per condition, marking the values
-  that imputation filled in. Optional significance brackets show the p-values
-  of the differential analysis. It accepts a `process_proteomics()` result or a
-  `.nadia` file, and the protein by accession or gene name. It is the abundance
-  profile of the NADIA IRIS viewer.
+* New `protein_abundance_highchart()`: abundance profile of one protein, with
+  imputed values marked and optional significance brackets.
 
 # NADIA 0.99.2
 
