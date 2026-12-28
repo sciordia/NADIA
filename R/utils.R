@@ -536,6 +536,23 @@
 }
 
 
+#' The processing result behind either accepted input
+#'
+#' A `.nadia` file is read back into the same object [process_proteomics()]
+#' returns, with [nadia_result()], so both inputs go through one code path and
+#' cannot give different charts. Used by the charts that take either.
+#'
+#' @param x A `proteomics_result` or a `nadia_db`.
+#' @return A `proteomics_result`.
+#' @keywords internal
+#' @noRd
+.as_result <- function(x) {
+  if (inherits(x, "nadia_db")) return(nadia_result(x))
+  if (inherits(x, "proteomics_result")) return(x)
+  stop("`x` must be the result of process_proteomics() or a .nadia file read ",
+       "with read_nadia().", call. = FALSE)
+}
+
 # =============================================================================
 # Shared by the four preprocessing functions
 # =============================================================================

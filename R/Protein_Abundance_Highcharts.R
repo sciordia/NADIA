@@ -21,23 +21,6 @@
 # Data layer
 # =============================================================================
 
-#' The processing result behind either accepted input
-#'
-#' A `.nadia` file is read back into the same object [process_proteomics()]
-#' returns, with [nadia_result()], so both inputs go through one code path and
-#' cannot give different charts.
-#'
-#' @param x A `proteomics_result` or a `nadia_db`.
-#' @return A `proteomics_result`.
-#' @keywords internal
-#' @noRd
-.pa_result <- function(x) {
-  if (inherits(x, "nadia_db")) return(nadia_result(x))
-  if (inherits(x, "proteomics_result")) return(x)
-  stop("`x` must be the result of process_proteomics() or a .nadia file read ",
-       "with read_nadia().", call. = FALSE)
-}
-
 #' Find one protein by identifier or, failing that, by gene name
 #'
 #' The identifier is matched exactly against the row names of the analysis
@@ -133,7 +116,7 @@
                      scale = c("log2", "linear"), condition_order = NULL) {
   assay <- match.arg(assay)
   scale <- match.arg(scale)
-  res   <- .pa_result(x)
+  res   <- .as_result(x)
   se    <- res$se_proc
   roles <- .assay_roles(res)
 

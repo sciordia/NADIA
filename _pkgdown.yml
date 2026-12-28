@@ -163,6 +163,13 @@ reference:
   - pca_highchart_list
   - build_pca_scores
 
+- title: Shared differential proteins
+  desc: >
+    The differential proteins of several comparisons as sets, and the exclusive
+    regions they form.
+  contents:
+  - deps_intersections
+
 - title: Static figures
   desc: Heatmaps through tidyHeatmap and ComplexHeatmap.
   contents:
