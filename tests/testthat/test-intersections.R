@@ -293,3 +293,97 @@ test_that("the layout is deterministic and reports regions it cannot draw", {
     L <- NADIA:::.venn_layout(nested$sizes, nested$regions)
     expect_true(all(L$missing %in% nested$regions$mask))
 })
+
+
+# -----------------------------------------------------------------------------
+# Venn diagram
+# -----------------------------------------------------------------------------
+
+series_named <- function(hc, name) {
+    Filter(function(s) identical(s$name, name), hc$x$hc_opts$series)
+}
+
+test_that("the Venn draws one circle per set and a number per region", {
+    skip_if_not_installed("highcharter")
+    res <- local_result()
+    hc <- suppressMessages(deps_venn_highchart(res))
+    o <- hc$x$hc_opts
+    circles <- Filter(function(s) s$type == "polygon", o$series)
+    expect_identical(vapply(circles, `[[`, "", "name"),
+                     c("B-A (497)", "D-A (757)", "D-B (668)"))
+    # 180 vertices, the first at angle 0: (x + r, y).
+    L <- NADIA:::.venn_layout(lengths(deps_intersections(res)$sets),
+                              deps_intersections(res)$regions)
+    expect_length(circles[[1]]$data, 180)
+    expect_equal(circles[[1]]$data[[1]],
+                 c(L$circles$x[1] + L$circles$r[1], L$circles$y[1]))
+    # Default palette, by position, and the fill with its opacity.
+    cols <- grDevices::hcl.colors(3, "Dark 3")
+    expect_identical(vapply(circles, `[[`, "", "lineColor"), toupper(cols))
+    expect_identical(circles[[1]]$color, "rgba(225, 106, 134, 0.35)")
+    expect_equal(attr(hc, "diagError"), L$diagError)
+
+    # B-A only in D-B (4 proteins) has no room: no number, and a message.
+    expect_message(deps_venn_highchart(res), "No room .* B-A \u2229 D-B \\(4\\)")
+    pts <- series_named(hc, "regions")[[1]]$data
+    expect_identical(vapply(pts, function(p) p$custom$mask, 1L),
+                     c(1L, 2L, 3L, 4L, 6L, 7L))
+    expect_identical(pts[[1]]$custom$text, "14")
+    expect_identical(pts[[1]]$custom$tooltip,
+                     "<b>Only in: B-A</b><br/>Proteins: <b>14</b> (1.8%)")
+    # Height: max(440, min(640, 360 + 22 * 3)).
+    expect_identical(o$chart$height, 440)
+})
+
+test_that("numbers, names and legend follow their arguments", {
+    skip_if_not_installed("highcharter")
+    res <- local_result()
+    hc <- suppressMessages(deps_venn_highchart(
+        res, comparisons = c("B-A", "D-A"), split = TRUE, numbers = "both",
+        legend_set_sizes = FALSE, show_set_labels = TRUE, show_set_sizes = FALSE,
+        set_label_own_color = FALSE, set_label_color = "black",
+        palette = c("red", "blue", "darkgreen", "orange"), height = 500))
+    o <- hc$x$hc_opts
+    up <- "\u2191"
+    circles <- Filter(function(s) s$type == "polygon", o$series)
+    expect_identical(circles[[1]]$name, paste("B-A", up))
+    expect_identical(circles[[2]]$lineColor, "#0000FF")
+    pts <- series_named(hc, "regions")[[1]]$data
+    expect_match(pts[[1]]$custom$text,
+                 "^[0-9,]+<br/><span style=\"font-size:0.8em;font-weight:normal\">[0-9.]+%</span>$")
+    names_series <- series_named(hc, "sets")[[1]]
+    expect_length(names_series$data, 4)
+    expect_identical(names_series$data[[1]]$dataLabels$format, paste("B-A", up))
+    expect_identical(names_series$data[[1]]$dataLabels$style$color, "black")
+    expect_identical(o$chart$height, 500)
+    expect_identical(o$legend$itemStyle$fontWeight, "normal")
+})
+
+test_that("percentages round half away from zero, as JavaScript", {
+    expect_identical(NADIA:::.ix_percent(c(12.25, 0.15, 99.95, 1 / 3 * 100)),
+                     c("12.3%", "0.1%", "100.0%", "33.3%"))
+    expect_identical(NADIA:::.ix_count(c(5, 1234, 1234567)),
+                     c("5", "1,234", "1,234,567"))
+})
+
+test_that("the Venn refuses more than six sets and warns from five", {
+    skip_if_not_installed("highcharter")
+    res <- local_result()
+    expect_message(deps_venn_highchart(res, split = TRUE), "6 sets")
+    expect_error(deps_venn_highchart(res, fill_opacity = 2), "between 0 and 1")
+    expect_error(deps_venn_highchart(res, number_color = "nocolour"),
+                 "single colour")
+    expect_error(deps_venn_highchart(res, refine = NA), "TRUE or FALSE")
+})
+
+test_that("a .nadia file draws the same Venn", {
+    skip_if_not_installed("highcharter")
+    skip_if_not_installed("duckdb")
+    res <- local_result()
+    f <- withr::local_tempfile(fileext = ".nadia")
+    data(nadia_dia, package = "NADIA", envir = environment())
+    suppressMessages(write_nadia(f, nadia_dia, res, verbose = FALSE))
+    expect_identical(
+        suppressMessages(deps_venn_highchart(read_nadia(f)))$x$hc_opts,
+        suppressMessages(deps_venn_highchart(res))$x$hc_opts)
+})

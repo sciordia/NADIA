@@ -169,6 +169,7 @@ reference:
     regions they form.
   contents:
   - deps_intersections
+  - deps_venn_highchart
 
 - title: Static figures
   desc: Heatmaps through tidyHeatmap and ComplexHeatmap.
