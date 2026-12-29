@@ -223,8 +223,8 @@ pvca_default <- pvca_analysis(
 
 pvca_default$variance_components
 #>       label     weights   category
-#> 1 Condition 0.998364813 biological
-#> 2  Below 1% 0.001635187   residual
+#> 1 Condition 0.998365012 biological
+#> 2  Below 1% 0.001634988   residual
 ```
 
 Condition accounts for almost all of the reported variation, while
@@ -255,13 +255,13 @@ pvca_before <- pvca_analysis(
 
 pvca_before$variance_components
 #>                 label      weights   category
-#> 1           Condition 0.7021398386 biological
-#> 2           Digestion 0.2742079613  technical
-#> 3 Digestion:Condition 0.0222698362 biol:techn
-#> 4 Injection:Condition 0.0005416459 biol:techn
-#> 5           Injection 0.0002480094  technical
-#> 6 Digestion:Injection 0.0001029481  technical
-#> 7               resid 0.0004897605   residual
+#> 1           Condition 0.7021396040 biological
+#> 2           Digestion 0.2742111706  technical
+#> 3 Digestion:Condition 0.0222666868 biol:techn
+#> 4 Injection:Condition 0.0005416431 biol:techn
+#> 5           Injection 0.0002481089  technical
+#> 6 Digestion:Injection 0.0001029992  technical
+#> 7               resid 0.0004897874   residual
 ```
 
 After increasing the threshold, digestion accounts for **27.4%** of the
@@ -514,13 +514,13 @@ pvca_comparison$weights_after <- formatC(
 
 pvca_comparison
 #>                 label weights_before weights_after
-#> 1           Condition     0.70213984    0.77501608
-#> 2           Digestion     0.27420796    0.00000088
-#> 3 Digestion:Condition     0.02226984    0.03051592
-#> 4 Digestion:Injection     0.00010295    0.03128345
-#> 5           Injection     0.00024801    0.05424928
-#> 6 Injection:Condition     0.00054165    0.02173450
-#> 7               resid     0.00048976    0.08719988
+#> 1           Condition     0.70213960    0.77501702
+#> 2           Digestion     0.27421117    0.00000002
+#> 3 Digestion:Condition     0.02226669    0.03051595
+#> 4 Digestion:Injection     0.00010300    0.03128569
+#> 5           Injection     0.00024811    0.05424928
+#> 6 Injection:Condition     0.00054164    0.02173619
+#> 7               resid     0.00048979    0.08719586
 ```
 
 The estimated digestion contribution falls from 27.4% to a value close
@@ -733,10 +733,10 @@ tmt_pvca_before <- pvca_analysis(
 
 tmt_pvca_before$variance_components
 #>           label      weights   category
-#> 1           Mix 0.6906997848  technical
-#> 2     Condition 0.3054268067 biological
-#> 3 Mix:Condition 0.0036031018 biol:techn
-#> 4         resid 0.0002703067   residual
+#> 1           Mix 0.6907005308  technical
+#> 2     Condition 0.3054257141 biological
+#> 3 Mix:Condition 0.0036036230 biol:techn
+#> 4         resid 0.0002701321   residual
 ```
 
 Before correction, TMT mix accounts for 69.1% of the weighted variation
@@ -811,10 +811,10 @@ tmt_pvca_comparison$weights_after <- formatC(
 
 tmt_pvca_comparison
 #>           label weights_before weights_after
-#> 1     Condition     0.30542681    0.96840882
-#> 2           Mix     0.69069978    0.00000000
-#> 3 Mix:Condition     0.00360310    0.03010002
-#> 4         resid     0.00027031    0.00149116
+#> 1     Condition     0.30542571    0.96840802
+#> 2           Mix     0.69070053    0.00000000
+#> 3 Mix:Condition     0.00360362    0.03010062
+#> 4         resid     0.00027013    0.00149137
 ```
 
 The estimated contribution of mix falls from 69.1% to a value close to
@@ -1111,7 +1111,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.1.2      BiocStyle_2.42.1
+#> [1] NADIA_1.1.3      BiocStyle_2.42.2
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] DBI_1.4.0                   Rdpack_2.6.6               
@@ -1129,7 +1129,7 @@ sessionInfo()
 #>  [25] ragg_1.6.0                  bit_4.6.0                  
 #>  [27] purrr_1.3.0                 xfun_0.64                  
 #>  [29] cachem_1.1.0                jsonlite_2.1.0             
-#>  [31] blob_1.3.0                  DelayedArray_0.40.0        
+#>  [31] blob_1.3.0                  DelayedArray_0.40.1        
 #>  [33] BiocParallel_1.48.1         parallel_4.6.2             
 #>  [35] cluster_2.1.8.3             R6_2.6.1                   
 #>  [37] bslib_0.12.0                stringi_1.8.9              
@@ -1166,7 +1166,7 @@ sessionInfo()
 #>  [99] edgeR_5.0.1                 AnnotationDbi_1.76.1       
 #> [101] MsCoreUtils_1.26.0          nlme_3.1-171               
 #> [103] cli_3.6.6                   textshaping_1.1.0          
-#> [105] S4Arrays_1.14.3             dplyr_1.2.1                
+#> [105] S4Arrays_1.14.4             dplyr_1.2.1                
 #> [107] gtable_0.3.6                DEoptimR_1.2-2             
 #> [109] logging_0.10-111            sass_0.5.0                 
 #> [111] digest_0.6.39               BiocGenerics_0.60.1        

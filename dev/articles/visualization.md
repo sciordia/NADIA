@@ -3,16 +3,19 @@
 ## Introduction
 
 A useful proteomics figure should answer a specific question. A volcano
-plot summarizes differential abundance, a boxplot compares sample
-distributions, a principal component analysis (PCA) reveals the main
-sources of variation, and a heatmap displays coordinated protein
-profiles across individual samples. Pattern Profiler adds a different
-view by grouping proteins with similar relative trajectories across
-ordered conditions. These views provide different information; none is a
-substitute for the others or for the underlying statistical model. NADIA
-offers this broad set of complementary visualizations so users can
-select the views that best address their analytical question and
-communicate the results clearly.
+plot summarizes differential abundance, while individual protein
+abundance profiles reveal the measurements underlying each result. Venn
+diagrams and UpSet plots show which differentially abundant proteins
+(DEPs) are shared across comparisons and which are specific to a single
+comparison. Sample-level boxplots compare intensity distributions,
+principal component analysis (PCA) reveals the main sources of
+variation, and heatmaps display coordinated protein profiles across
+individual samples. Pattern Profiler groups proteins with similar
+relative trajectories across ordered conditions. These views provide
+different information; none is a substitute for the others or for the
+underlying statistical model. NADIA offers this broad set of
+complementary visualizations so users can select the views that best
+address their analytical question and communicate the results clearly.
 
 This vignette presents a complete visualization workflow for NADIA
 results. It shows how to choose and prepare each plot, how to interpret
@@ -158,33 +161,40 @@ guide to choosing the appropriate plot. For each option, it shows the
 question being addressed, the required NADIA input, the plotting
 function and its output, and what each graphical element represents.
 
-![Five-row workflow for choosing a NADIA visualization. Volcano plots
-use DEPs_results and show one protein per comparison. Boxplots use
-BoxPlot_Input and show one distribution per sample. PCA uses PCA_Input
-and shows one point per sample. Heatmaps use PCA_Input and show proteins
-by samples. Pattern Profiler uses se_proc and DEPs_results to produce
-long_output and displays protein trajectories and cluster
-centroids.](figures/visualization-workflow.svg)
+![Eight views grouped by analytical goal. Differential abundance
+includes volcano plots, individual protein profiles and boxplots, Venn
+diagrams, and UpSet plots. Sample-level exploration includes sample
+boxplots and PCA. Protein abundance patterns include heatmaps and
+Pattern Profiler. Each row links a question to its input, function,
+output, and visual unit.](figures/visualization-workflow.svg)
 
 From analytical question to visual output in NADIA. Each row links a
 recommended view to its input, plotting function or returned object, and
 graphical unit.
 
-These views are complementary rather than interchangeable. Volcano plots
-show the results of fitted differential-abundance comparisons, whereas
-boxplots and PCA describe samples. Heatmaps display protein patterns
-across samples, and Pattern Profiler groups standardized trajectories
-across ordered conditions. Their interpretation therefore depends on the
-preprocessing, protein selection, scaling, thresholds, and sample design
-used to create them.
+The eight views fall into three groups. To explore **differential
+abundance**, use a volcano plot to identify proteins of interest,
+inspect their individual abundances, or compare sets of DEPs using a
+Venn diagram or an UpSet plot. For **sample-level exploration**, use
+boxplots and PCA to compare samples. To examine **protein abundance
+patterns**, use heatmaps to visualize profiles across samples or Pattern
+Profiler to group standardized trajectories across ordered conditions.
+Interpretation depends on preprocessing, protein selection, scaling,
+thresholds, and experimental design.
 
-Most interactive plotting functions return a **named list of charts**.
-Each name identifies a comparison for volcano plots, an assay for
-boxplots, a subset for PCA, or a cluster for Pattern Profiler profiles.
-Select a name to display the corresponding chart, as shown below.
-[`cluster_centroids_highchart()`](https://sciordia.github.io/NADIA/dev/reference/cluster_centroids_highchart.md)
-is the exception: it returns one chart containing all selected cluster
-centroids.
+Several interactive plotting functions return a **named list of
+charts**. Each name identifies a comparison for volcano plots, an assay
+for sample-level boxplots, a subset for PCA, or a cluster for Pattern
+Profiler profiles. Select a name to display the corresponding chart, as
+shown below.
+
+Other functions, including
+[`protein_abundance_highchart()`](https://sciordia.github.io/NADIA/dev/reference/protein_abundance_highchart.md),
+[`deps_venn_highchart()`](https://sciordia.github.io/NADIA/dev/reference/deps_venn_highchart.md),
+[`deps_upset_highchart()`](https://sciordia.github.io/NADIA/dev/reference/deps_upset_highchart.md),
+and
+[`cluster_centroids_highchart()`](https://sciordia.github.io/NADIA/dev/reference/cluster_centroids_highchart.md),
+return a single interactive chart.
 
 ``` r
 
@@ -208,11 +218,13 @@ can be identified from tooltips, axes can be zoomed, and groups can be
 hidden from the legend. A static heatmap is preferable when dimensions,
 typography, and vector output must remain fixed for a manuscript.
 
-One volcano plot, one boxplot, one PCA plot, and two compact Pattern
-Profiler charts are rendered below. Additional variants are shown as
-code without execution to keep the installed vignette at a reasonable
-size. The download module is omitted from these five embedded widgets;
-charts created in a regular R session retain their export menu.
+The examples below include a volcano plot, an individual protein
+abundance profile and its corresponding boxplot, a Venn diagram, an
+UpSet plot, a sample-level boxplot, a PCA plot, and two compact Pattern
+Profiler charts. Additional variants are shown as code without execution
+to keep the installed vignette at a reasonable size. The download module
+is omitted from these nine embedded widgets; charts created in a regular
+R session retain their export menu.
 
 ### Highcharts license
 
@@ -436,7 +448,7 @@ profile <- protein_abundance_highchart(
   res,
   "frmB",
   comparison = "B-A",
-  height = 420
+  height = 560
 )
 
 prepare_vignette_highchart(profile)
@@ -467,7 +479,7 @@ profile_box <- protein_abundance_highchart(
   view = "boxplot",
   comparison = "B-A",
   show_significance = TRUE,
-  height = 420
+  height = 560
 )
 
 prepare_vignette_highchart(profile_box)
@@ -479,6 +491,129 @@ this example), the outlier detection rule used by
 [`boxplot_highchart_list()`](https://sciordia.github.io/NADIA/dev/reference/boxplot_highchart_list.md)
 is omitted to avoid overinterpreting individual measurements as
 potential outliers.
+
+## Comparing sets of differentially abundant proteins
+
+A volcano plot displays the results of a single comparison. When
+multiple comparisons are available, a common question is whether
+differentially abundant proteins (DEPs) are shared across comparisons or
+are specific to a particular contrast. For example, are the proteins
+that differ in abundance between `B` and `A` also differentially
+abundant between `D` and `A`?
+
+NADIA provides three complementary functions to address this question.
+All three accept either the output of
+[`process_proteomics()`](https://sciordia.github.io/NADIA/dev/reference/process_proteomics.md)
+or a `.nadia` file.
+
+- [`deps_intersections()`](https://sciordia.github.io/NADIA/dev/reference/deps_intersections.md)
+  returns the protein sets, the size of each intersection, and a
+  membership table containing one row per differentially abundant
+  protein. This table indicates the sets to which each protein belongs
+  and provides its log2 fold change and p-values for each comparison.
+- [`deps_venn_highchart()`](https://sciordia.github.io/NADIA/dev/reference/deps_venn_highchart.md)
+  generates an approximately area-proportional Venn diagram for up to
+  six sets.
+- [`deps_upset_highchart()`](https://sciordia.github.io/NADIA/dev/reference/deps_upset_highchart.md)
+  generates an UpSet plot with no predefined limit on the number of
+  sets.
+
+By default, each set contains the proteins classified as `Up` or `Down`
+in a given comparison, based on the significance and fold-change
+thresholds specified in the original analysis. The `alpha`, `lfc_thr`,
+and `p_col` arguments allow users to modify the selection criteria
+without rerunning the differential abundance analysis.
+
+Setting `split = TRUE` separates each comparison into two sets, one
+containing proteins with increased abundance and the other containing
+proteins with decreased abundance. This distinction allows users to
+identify proteins with concordant and discordant changes across
+comparisons.
+
+``` r
+
+shared <- deps_intersections(res)
+lengths(shared$sets)
+#> B-A D-A D-B 
+#> 497 757 668
+shared$regions[, c("sets", "size")]
+#>              sets size
+#> 1             B-A   14
+#> 2             D-A   58
+#> 3       B-A ∩ D-A   54
+#> 4             D-B   19
+#> 5       B-A ∩ D-B    4
+#> 6       D-A ∩ D-B  220
+#> 7 B-A ∩ D-A ∩ D-B  425
+```
+
+Each region represents an **exclusive intersection** and contains only
+proteins that belong to the specified sets and no others. For example,
+the 425 proteins in `B-A ∩ D-A ∩ D-B` are excluded from the count for
+the exclusive intersection of `B-A` and `D-A`. The proteins belonging to
+any given region can be retrieved from `shared$membership`.
+
+### Venn diagram
+
+``` r
+
+venn <- deps_venn_highchart(res, height = 420)
+
+prepare_vignette_highchart(venn)
+```
+
+The area of each circle is proportional to the number of proteins in the
+corresponding set. The number displayed in each region gives its exact
+protein count. The circles are positioned to approximate the relative
+sizes of the intersections. However, the geometry of circles prevents
+some combinations of intersection sizes from being represented exactly.
+
+The attribute `attr(venn, "diagError")` reports the largest discrepancy
+between a region’s relative area in the diagram and its proportion in
+the data (0.005 in this example).
+
+When a region cannot be represented, a message identifies the affected
+intersection. In this example, the four proteins shared exclusively by
+`B-A` and `D-B` cannot be represented as a distinct region. Their count
+is still included in `shared$regions`. The UpSet plot below shows how
+these proteins are distributed across intersections when the sets are
+split by direction.
+
+### UpSet plot
+
+``` r
+
+upset <- deps_upset_highchart(res, split = TRUE, height = 560)
+
+prepare_vignette_highchart(upset)
+```
+
+Each column represents an exclusive intersection. The height of the
+vertical bar indicates the number of proteins in that intersection, and
+the filled dots below the bar identify the participating sets.
+
+When `split = TRUE`, intersections are color-coded according to the
+direction of abundance changes across the corresponding comparisons.
+
+- **Blue** indicates proteins with increased abundance in all
+  participating comparisons.
+- **Red** indicates proteins with decreased abundance in all
+  participating comparisons.
+- **Purple** indicates proteins with discordant changes in abundance
+  across comparisons.
+
+The horizontal bars on the right indicate the total number of proteins
+in each set.
+
+The `order` argument controls whether intersections are sorted by size,
+by the number of participating sets, or according to the order of the
+sets. The `min_size` and `max_columns` arguments help maintain
+readability when numerous intersections are present.
+
+Venn diagrams provide an intuitive overview of overlaps among a small
+number of sets. UpSet plots are particularly useful when comparing
+multiple sets, examining complex intersections, or distinguishing
+concordant and discordant changes in protein abundance.
 
 ## Boxplots of sample distributions
 
@@ -1466,7 +1601,7 @@ matrix.
 ### Interactive charts
 
 Every NADIA Highchart includes a download menu for PNG, SVG, and PDF
-output. The menu is disabled only in the five embedded examples above to
+output. The menu is disabled only in the nine embedded examples above to
 keep this self-contained vignette compact and robust. For a fully
 interactive copy, save the original chart or selected list element as an
 HTML widget.
@@ -1587,7 +1722,7 @@ sessionInfo()
 #> [1] tcltk     stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.1.2        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.1  
+#> [1] NADIA_1.1.3        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.2  
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                 magrittr_2.0.5             
@@ -1599,7 +1734,7 @@ sessionInfo()
 #>  [19] rmarkdown_2.33              ragg_1.6.0                  highcharter_12.6.0         
 #>  [22] purrr_1.3.0                 xfun_0.64                   cachem_1.1.0               
 #>  [25] jsonlite_2.1.0              tidyHeatmap_1.13.4          yyjsonr_0.1.22             
-#>  [28] DelayedArray_0.40.0         parallel_4.6.2              cluster_2.1.8.3            
+#>  [28] DelayedArray_0.40.1         parallel_4.6.2              cluster_2.1.8.3            
 #>  [31] R6_2.6.1                    bslib_0.12.0                stringi_1.8.9              
 #>  [34] RColorBrewer_1.1-3          limma_4.0.1                 Mfuzz_2.74.0               
 #>  [37] rrcov_1.7-7                 GenomicRanges_1.66.0        jquerylib_0.1.4            
@@ -1620,7 +1755,7 @@ sessionInfo()
 #>  [82] fs_2.1.0                    mvtnorm_1.5-0               grid_4.6.2                 
 #>  [85] tidyr_1.3.2                 MsCoreUtils_1.26.0          colorspace_2.1-4           
 #>  [88] patchwork_1.3.2             cli_3.6.6                   textshaping_1.1.0          
-#>  [91] S4Arrays_1.14.3             viridisLite_0.4.3           ComplexHeatmap_2.30.0      
+#>  [91] S4Arrays_1.14.4             viridisLite_0.4.3           ComplexHeatmap_2.30.0      
 #>  [94] dplyr_1.2.1                 gtable_0.3.6                DEoptimR_1.2-2             
 #>  [97] sass_0.5.0                  digest_0.6.39               BiocGenerics_0.60.1        
 #> [100] SparseArray_1.14.0          rjson_0.2.23                htmlwidgets_1.6.4          

@@ -722,7 +722,7 @@ sessionInfo()
 #> [8] base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.1.2        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.1  
+#> [1] NADIA_1.1.3        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.2  
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] tidyselect_1.2.1            rrcovNA_0.5-3              
@@ -735,8 +735,8 @@ sessionInfo()
 #> [15] tkWidgets_1.92.0            sass_0.5.0                 
 #> [17] tools_4.6.2                 yaml_2.3.12                
 #> [19] knitr_1.53                  rrcov_1.7-7                
-#> [21] S4Arrays_1.14.3             htmlwidgets_1.6.4          
-#> [23] bit_4.6.0                   DelayedArray_0.40.0        
+#> [21] S4Arrays_1.14.4             htmlwidgets_1.6.4          
+#> [23] bit_4.6.0                   DelayedArray_0.40.1        
 #> [25] RColorBrewer_1.1-3          abind_1.4-8                
 #> [27] norm_1.0-11.1               withr_3.0.3                
 #> [29] purrr_1.3.0                 BiocGenerics_0.60.1        

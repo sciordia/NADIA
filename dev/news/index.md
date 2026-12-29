@@ -1,5 +1,17 @@
 # Changelog
 
+## NADIA 1.1.3
+
+### New features
+
+- New
+  [`deps_intersections()`](https://sciordia.github.io/NADIA/dev/reference/deps_intersections.md),
+  [`deps_venn_highchart()`](https://sciordia.github.io/NADIA/dev/reference/deps_venn_highchart.md)
+  and
+  [`deps_upset_highchart()`](https://sciordia.github.io/NADIA/dev/reference/deps_upset_highchart.md):
+  differential proteins shared between comparisons, as a table, an
+  area-proportional Venn diagram and an UpSet chart.
+
 ## NADIA 1.1.2
 
 ### New features

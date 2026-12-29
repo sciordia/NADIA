@@ -110,6 +110,18 @@ protein.
 - [`build_pca_scores()`](https://sciordia.github.io/NADIA/dev/reference/build_pca_scores.md)
   : Build a PCA scores data frame from data in long format
 
+## Shared differential proteins
+
+The differential proteins of several comparisons as sets, and the
+exclusive regions they form.
+
+- [`deps_intersections()`](https://sciordia.github.io/NADIA/dev/reference/deps_intersections.md)
+  : Differential proteins shared by several comparisons
+- [`deps_venn_highchart()`](https://sciordia.github.io/NADIA/dev/reference/deps_venn_highchart.md)
+  : Area-proportional Venn diagram of the differential proteins
+- [`deps_upset_highchart()`](https://sciordia.github.io/NADIA/dev/reference/deps_upset_highchart.md)
+  : UpSet chart of the differential proteins
+
 ## Static figures
 
 Heatmaps through tidyHeatmap and ComplexHeatmap.

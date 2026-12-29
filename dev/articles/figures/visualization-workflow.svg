@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title desc">
-  <title id="title">Choosing a NADIA visualisation from the analytical question</title>
-  <desc id="desc">Five horizontal workflows connect the analytical question, required input, NADIA function and returned object, and the graphical unit displayed for volcano plots, boxplots, PCA, heatmaps, and Pattern Profiler.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1608" viewBox="0 0 1500 1608" role="img" aria-labelledby="title desc">
+  <title id="title">From analytical question to visual output in NADIA</title>
+  <desc id="desc">Eight views in three groups. Differential abundance covers volcano plots, individual protein abundance, Venn diagrams and UpSet plots. Sample-level exploration covers boxplots and PCA. Protein abundance patterns include heatmaps and Pattern Profiler. Each row gives the question, input, function, return value and visual unit.</desc>
 
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
@@ -8,13 +8,13 @@
     </marker>
     <style>
       .title { font: 600 32px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #17324d; }
-      .subtitle { font: 400 19px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #516779; }
+      .subtitle { font: 400 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #516779; }
       .header { font: 600 21px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #ffffff; }
-      .row-title { font: 600 24px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
-      .body { font: 400 19px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #263746; }
-      .small { font: 400 19px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #51606d; }
-      .code { font: 500 19px "SFMono-Regular", Consolas, "Liberation Mono", monospace; fill: #17324d; }
-      .return { font: 500 19px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #345269; }
+      .row-title { font: 600 23px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      .body { font: 400 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #263746; }
+      .small { font: 400 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #51606d; }
+      .code { font: 400 18px "SFMono-Regular", Consolas, "Liberation Mono", monospace; fill: #17324d; }
+      .return { font: 400 18px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #345269; }
       .lane { stroke: #d5dee5; stroke-width: 1.4; }
       .divider { stroke: #d7e0e6; stroke-width: 1.2; }
       .flow { stroke: #78909c; stroke-width: 2; fill: none; marker-end: url(#arrow); }
@@ -22,10 +22,10 @@
     </style>
   </defs>
 
-  <rect width="1500" height="1000" fill="#ffffff"/>
+  <rect width="1500" height="1608" fill="#ffffff"/>
 
   <text x="40" y="48" class="title">From analytical question to visual output</text>
-  <text x="40" y="80" class="subtitle">Each view uses a specific input and represents a different experimental unit.</text>
+  <text x="40" y="80" class="subtitle">Each visualization addresses a specific analytical question and highlights a distinct aspect of the proteomics data.</text>
 
   <rect x="30" y="110" width="1440" height="66" rx="8" fill="#24557a"/>
   <text x="52" y="151" class="header">Question → view</text>
@@ -33,6 +33,8 @@
   <text x="714" y="151" class="header">Function → return</text>
   <text x="1112" y="151" class="header">Visual unit</text>
 
+<rect x="30" y="186" width="1440" height="44" rx="6" fill="#e5eef5"/><text x="52" y="216" class="row-title" fill="#204866">01   ·   Differential abundance</text>
+<g transform="translate(0 52)">
   <!-- Volcano plot -->
   <rect x="30" y="188" width="1440" height="140" rx="8" fill="#fff7f7" class="lane"/>
   <rect x="30" y="188" width="9" height="140" rx="4" fill="#c94f59"/>
@@ -63,13 +65,89 @@
     <tspan x="1222" dy="25">in one comparison</tspan>
   </text>
 
+</g>
+<g transform="translate(0 202)">
+  <!-- Protein abundance -->
+  <rect x="30" y="188" width="1440" height="140" rx="8" fill="#effaf9" class="lane"/>
+  <rect x="30" y="188" width="9" height="140" rx="4" fill="#08736f"/>
+  <line x1="398" y1="198" x2="398" y2="318" class="divider"/>
+  <line x1="698" y1="198" x2="698" y2="318" class="divider"/>
+  <line x1="1094" y1="198" x2="1094" y2="318" class="divider"/>
+  <text x="54" y="224" class="row-title" fill="#08736f">Protein abundance</text>
+  <text x="54" y="255" class="body">
+    <tspan x="54" dy="0">How does one protein vary</tspan><tspan x="54" dy="25">across samples and conditions?</tspan></text>
+  <path d="M380 249 H410" class="flow"/>
+  <rect x="420" y="225" width="245" height="48" rx="7" fill="#ffffff" stroke="#08736f"/>
+  <text x="442" y="255" class="code">res</text>
+  <path d="M670 249 H689" class="flow"/>
+  <text x="720" y="229" class="code">protein_abundance_highchart()</text>
+  <text x="720" y="261" class="return">Single Highchart</text>
+  <text x="720" y="290" class="small">Observed and imputed values</text>
+  <path d="M1066 249 H1085" class="flow"/>
+  <g transform="translate(1104 208)"><path d="M3 9V91H105" class="icon-axis"/>
+<path d="M10 60L21 48L32 65M58 25L71 14L83 31" fill="none" stroke="#438e94" stroke-width="2"/>
+<circle cx="10" cy="60" r="4" fill="#177a81"/><circle cx="21" cy="48" r="4" fill="#177a81"/><path d="M32 59l6 6-6 6-6-6Z" fill="#177a81"/>
+<circle cx="58" cy="25" r="4" fill="#177a81"/><circle cx="71" cy="14" r="4" fill="#177a81"/><circle cx="83" cy="31" r="4" fill="#177a81"/>
+<g stroke="#177a81" stroke-width="2" fill="#a2dad2"><path d="M44 44V77M39 44H49M39 77H49M97 9V42M92 9H102M92 42H102"/><rect x="37" y="52" width="14" height="16"/><rect x="90" y="17" width="14" height="16"/><path d="M37 60H51M90 25H104"/></g></g>
+  <text x="1222" y="237" class="body">
+    <tspan x="1222" dy="0">One point = one sample</tspan><tspan x="1222" dy="25">One box = one condition</tspan></text>
+
+</g>
+<g transform="translate(0 352)">
+  <!-- Venn diagram -->
+  <rect x="30" y="188" width="1440" height="140" rx="8" fill="#fff6ec" class="lane"/>
+  <rect x="30" y="188" width="9" height="140" rx="4" fill="#a74e0a"/>
+  <line x1="398" y1="198" x2="398" y2="318" class="divider"/>
+  <line x1="698" y1="198" x2="698" y2="318" class="divider"/>
+  <line x1="1094" y1="198" x2="1094" y2="318" class="divider"/>
+  <text x="54" y="224" class="row-title" fill="#a74e0a">Venn diagram</text>
+  <text x="54" y="255" class="body">
+    <tspan x="54" dy="0">Which DEPs are shared</tspan><tspan x="54" dy="25">across comparisons?</tspan></text>
+  <path d="M380 249 H410" class="flow"/>
+  <rect x="420" y="225" width="245" height="48" rx="7" fill="#ffffff" stroke="#a74e0a"/>
+  <text x="442" y="255" class="code">res</text>
+  <path d="M670 249 H689" class="flow"/>
+  <text x="720" y="229" class="code">deps_venn_highchart()</text>
+  <text x="720" y="261" class="return">Single Highchart</text>
+  <text x="720" y="290" class="small">Shared and exclusive DEPs</text>
+  <path d="M1066 249 H1085" class="flow"/>
+  <g transform="translate(1104 208)"><circle cx="35" cy="39" r="32" fill="#d37220" fill-opacity=".32" stroke="#d37220" stroke-width="2"/><circle cx="73" cy="39" r="32" fill="#367ca7" fill-opacity=".32" stroke="#367ca7" stroke-width="2"/><circle cx="54" cy="68" r="32" fill="#238874" fill-opacity=".32" stroke="#238874" stroke-width="2"/></g>
+  <text x="1222" y="237" class="body">
+    <tspan x="1222" dy="0">One circle = one set</tspan><tspan x="1222" dy="25">One region = one</tspan><tspan x="1222" dy="25">exclusive intersection</tspan></text>
+
+</g>
+<g transform="translate(0 502)">
+  <!-- UpSet plot -->
+  <rect x="30" y="188" width="1440" height="140" rx="8" fill="#f5f5ff" class="lane"/>
+  <rect x="30" y="188" width="9" height="140" rx="4" fill="#514c9c"/>
+  <line x1="398" y1="198" x2="398" y2="318" class="divider"/>
+  <line x1="698" y1="198" x2="698" y2="318" class="divider"/>
+  <line x1="1094" y1="198" x2="1094" y2="318" class="divider"/>
+  <text x="54" y="224" class="row-title" fill="#514c9c">UpSet plot</text>
+  <text x="54" y="255" class="body">
+    <tspan x="54" dy="0">How large are the intersections?</tspan><tspan x="54" dy="25">Do the directions of change</tspan><tspan x="54" dy="25">agree across comparisons?</tspan></text>
+  <path d="M380 249 H410" class="flow"/>
+  <rect x="420" y="225" width="245" height="48" rx="7" fill="#ffffff" stroke="#514c9c"/>
+  <text x="442" y="255" class="code">res</text>
+  <path d="M670 249 H689" class="flow"/>
+  <text x="720" y="229" class="code">deps_upset_highchart()</text>
+  <text x="720" y="261" class="return">Single Highchart</text>
+  <text x="720" y="290" class="small">Intersection sizes and direction</text>
+  <path d="M1066 249 H1085" class="flow"/>
+  <g transform="translate(1104 208)"><path d="M2 50H105" class="icon-axis"/><rect x="7" y="5" width="16" height="45" fill="#3577ae"/><path d="M15 60V76" stroke="#3577ae" stroke-width="3"/><circle cx="15" cy="60" r="5" fill="#3577ae"/><circle cx="15" cy="76" r="5" fill="#3577ae"/><circle cx="15" cy="92" r="5" fill="#ccd2e3"/><rect x="33" y="14" width="16" height="36" fill="#c24e55"/><path d="M41 92V92" stroke="#c24e55" stroke-width="3"/><circle cx="41" cy="60" r="5" fill="#ccd2e3"/><circle cx="41" cy="76" r="5" fill="#ccd2e3"/><circle cx="41" cy="92" r="5" fill="#c24e55"/><rect x="59" y="26" width="16" height="24" fill="#7954a6"/><path d="M67 60V92" stroke="#7954a6" stroke-width="3"/><circle cx="67" cy="60" r="5" fill="#7954a6"/><circle cx="67" cy="76" r="5" fill="#ccd2e3"/><circle cx="67" cy="92" r="5" fill="#7954a6"/><rect x="85" y="35" width="16" height="15" fill="#3577ae"/><path d="M93 76V76" stroke="#3577ae" stroke-width="3"/><circle cx="93" cy="60" r="5" fill="#ccd2e3"/><circle cx="93" cy="76" r="5" fill="#3577ae"/><circle cx="93" cy="92" r="5" fill="#ccd2e3"/></g>
+  <text x="1222" y="237" class="body">
+    <tspan x="1222" dy="0">One column = one</tspan><tspan x="1222" dy="25">exclusive intersection</tspan><tspan x="1222" dy="25">Bar height = DEP count</tspan></text>
+
+</g>
+<rect x="30" y="840" width="1440" height="44" rx="6" fill="#e5eef5"/><text x="52" y="870" class="row-title" fill="#204866">02   ·   Sample-level exploration</text>
+<g transform="translate(0 556)">
   <!-- Boxplot -->
   <rect x="30" y="338" width="1440" height="140" rx="8" fill="#f5f9fd" class="lane"/>
   <rect x="30" y="338" width="9" height="140" rx="4" fill="#3f78a8"/>
   <line x1="398" y1="348" x2="398" y2="468" class="divider"/>
   <line x1="698" y1="348" x2="698" y2="468" class="divider"/>
   <line x1="1094" y1="348" x2="1094" y2="468" class="divider"/>
-  <text x="54" y="374" class="row-title" fill="#2d648f">Boxplot</text>
+  <text x="54" y="374" class="row-title" fill="#2d648f">Sample-level boxplot</text>
   <text x="54" y="405" class="body">
     <tspan x="54" dy="0">Are sample intensity</tspan>
     <tspan x="54" dy="25">distributions comparable?</tspan>
@@ -94,6 +172,8 @@
     <tspan x="1222" dy="25">Points = outliers</tspan>
   </text>
 
+</g>
+<g transform="translate(0 556)">
   <!-- PCA -->
   <rect x="30" y="488" width="1440" height="140" rx="8" fill="#f5fbf8" class="lane"/>
   <rect x="30" y="488" width="9" height="140" rx="4" fill="#3b8b72"/>
@@ -102,7 +182,7 @@
   <line x1="1094" y1="498" x2="1094" y2="618" class="divider"/>
   <text x="54" y="524" class="row-title" fill="#2d715d">PCA</text>
   <text x="54" y="555" class="body">
-    <tspan x="54" dy="0">What are the dominant directions</tspan>
+    <tspan x="54" dy="0">What are the dominant sources</tspan>
     <tspan x="54" dy="25">of sample variation?</tspan>
   </text>
   <path d="M380 549 H410" class="flow"/>
@@ -123,6 +203,9 @@
     <tspan x="1222" dy="25">Outline = one condition</tspan>
   </text>
 
+</g>
+<rect x="30" y="1194" width="1440" height="44" rx="6" fill="#e5eef5"/><text x="52" y="1224" class="row-title" fill="#204866">03   ·   Protein abundance patterns</text>
+<g transform="translate(0 610)">
   <!-- Heatmap -->
   <rect x="30" y="638" width="1440" height="140" rx="8" fill="#faf7fc" class="lane"/>
   <rect x="30" y="638" width="9" height="140" rx="4" fill="#8064a2"/>
@@ -153,6 +236,8 @@
     <tspan x="1222" dy="25">One column = one sample</tspan>
   </text>
 
+</g>
+<g transform="translate(0 610)">
   <!-- Pattern Profiler -->
   <rect x="30" y="788" width="1440" height="182" rx="8" fill="#fffaf0" class="lane"/>
   <rect x="30" y="788" width="9" height="182" rx="4" fill="#c98718"/>
@@ -188,8 +273,9 @@
   <text x="1222" y="837" class="body">
     <tspan x="1222" dy="0">Thin line = protein profile</tspan>
     <tspan x="1222" dy="25">Thick line = cluster centroid</tspan>
-    <tspan x="1222" dy="31" class="small">Membership filters</tspan>
+    <tspan x="1222" dy="31" class="small">Membership measures</tspan>
     <tspan x="1222" dy="23" class="small">how strongly a protein</tspan>
     <tspan x="1222" dy="23" class="small">matches the pattern</tspan>
   </text>
+</g>
 </svg>
