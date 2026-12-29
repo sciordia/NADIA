@@ -324,7 +324,8 @@ test_that("the Venn draws one circle per set and a number per region", {
     expect_equal(attr(hc, "diagError"), L$diagError)
 
     # B-A only in D-B (4 proteins) has no room: no number, and a message.
-    expect_message(deps_venn_highchart(res), "No room .* B-A \u2229 D-B \\(4\\)")
+    expect_message(deps_venn_highchart(res),
+                   "No room .* B-A \u2229 D-B \\(4\\)")
     pts <- series_named(hc, "regions")[[1]]$data
     expect_identical(vapply(pts, function(p) p$custom$mask, 1L),
                      c(1L, 2L, 3L, 4L, 6L, 7L))
@@ -340,7 +341,8 @@ test_that("numbers, names and legend follow their arguments", {
     res <- local_result()
     hc <- suppressMessages(deps_venn_highchart(
         res, comparisons = c("B-A", "D-A"), split = TRUE, numbers = "both",
-        legend_set_sizes = FALSE, show_set_labels = TRUE, show_set_sizes = FALSE,
+        legend_set_sizes = FALSE, show_set_labels = TRUE,
+        show_set_sizes = FALSE,
         set_label_own_color = FALSE, set_label_color = "black",
         palette = c("red", "blue", "darkgreen", "orange"), height = 500))
     o <- hc$x$hc_opts
@@ -350,7 +352,8 @@ test_that("numbers, names and legend follow their arguments", {
     expect_identical(circles[[2]]$lineColor, "#0000FF")
     pts <- series_named(hc, "regions")[[1]]$data
     expect_match(pts[[1]]$custom$text,
-                 "^[0-9,]+<br/><span style=\"font-size:0.8em;font-weight:normal\">[0-9.]+%</span>$")
+                 paste0("^[0-9,]+<br/><span style=\"font-size:0.8em;",
+                        "font-weight:normal\">[0-9.]+%</span>$"))
     names_series <- series_named(hc, "sets")[[1]]
     expect_length(names_series$data, 4)
     expect_identical(names_series$data[[1]]$dataLabels$format, paste("B-A", up))
@@ -386,4 +389,105 @@ test_that("a .nadia file draws the same Venn", {
     expect_identical(
         suppressMessages(deps_venn_highchart(read_nadia(f)))$x$hc_opts,
         suppressMessages(deps_venn_highchart(res))$x$hc_opts)
+})
+
+
+# -----------------------------------------------------------------------------
+# UpSet chart
+# -----------------------------------------------------------------------------
+
+test_that("UpSet columns are the exclusive regions of ComplexHeatmap", {
+    skip_if_not_installed("highcharter")
+    skip_if_not_installed("ComplexHeatmap")
+    res <- local_result()
+    ix <- deps_intersections(res, split = TRUE)
+    hc <- deps_upset_highchart(res, split = TRUE)
+    bars <- hc$x$hc_opts$series[[1]]$data
+    got <- vapply(bars, `[[`, 1, "y")
+    m <- ComplexHeatmap::make_comb_mat(ix$sets, mode = "distinct")
+    expect_identical(as.numeric(got),
+                     as.numeric(sort(ComplexHeatmap::comb_size(m),
+                                     decreasing = TRUE)))
+    # Largest first; ties by the order of the sets.
+    masks <- vapply(bars, function(p) p$custom$mask, 1L)
+    ref <- ix$regions[order(-ix$regions$size,
+                            NADIA:::.venn_popcount(ix$regions$mask)), ]
+    expect_identical(sort(masks), sort(ref$mask))
+})
+
+test_that("the three orders and the column limits follow IRIS", {
+    r <- data.frame(mask = 1:7, degree = c(1L, 1L, 2L, 1L, 2L, 2L, 3L),
+                    size = c(14, 58, 54, 19, 4, 220, 425))
+    cols <- function(...) NADIA:::.upset_columns(r, 3, ...)$columns$mask
+    expect_identical(cols(order = "size"), c(7L, 6L, 2L, 3L, 4L, 1L, 5L))
+    expect_identical(cols(order = "degree"), c(2L, 4L, 1L, 6L, 3L, 5L, 7L))
+    expect_identical(cols(order = "sets"), c(1L, 2L, 4L, 3L, 5L, 6L, 7L))
+    out <- NADIA:::.upset_columns(r, 3, order = "sets", min_size = 5,
+                                  max_columns = 4)
+    expect_identical(out$columns$mask, c(2L, 3L, 6L, 7L))
+    expect_identical(c(out$hidden, out$small), c(3L, 1L))
+    expect_identical(NADIA:::.upset_round_below(c(984)), 500)
+    expect_identical(NADIA:::.upset_round_below(1), 1)
+    expect_identical(NADIA:::.upset_round_below(23), 20)
+})
+
+test_that("the UpSet matrix, colours and set bars", {
+    skip_if_not_installed("highcharter")
+    res <- local_result()
+    hc <- deps_upset_highchart(res, split = TRUE, order = "sets",
+                               show_set_sizes = TRUE)
+    o <- hc$x$hc_opts
+    expect_identical(vapply(o$series, `[[`, "", "name"),
+                     c("Intersection size", "empty", "links", "members",
+                       paste0("set-", 0:5), "set-sizes"))
+    ix <- deps_intersections(res, split = TRUE)
+    k <- length(o$series[[1]]$data)
+    # n dots per column, filled or empty.
+    expect_identical(length(o$series[[2]]$data) + length(o$series[[4]]$data),
+                     6L * k)
+    # Colour of a column: all up, all down, or mixed.
+    col_of <- function(mask) {
+        p <- Filter(function(p) p$custom$mask == mask, o$series[[1]]$data)
+        p[[1]]$color
+    }
+    # Sets: B-A up 1, B-A down 2, D-A up 4, D-A down 8, D-B up 16, down 32.
+    expect_identical(col_of(1L), "#457B9D")            # B-A up
+    expect_identical(col_of(8L), "#E63946")            # D-A down
+    expect_identical(col_of(2L + 8L), "#E63946")       # B-A down, D-A down
+    expect_identical(col_of(1L + 4L + 16L), "#457B9D") # all up
+    expect_identical(col_of(1L + 32L), "#8E6CB8")      # B-A up, D-B down
+    up <- "\u2191"
+    expect_identical(o$yAxis[[2]]$categories[[1]],
+                     paste0("B-A ", up, " (",
+                            sum(ix$membership[[paste("B-A", up)]]), ")"))
+    expect_null(o$yAxis[[2]]$title$text)
+    expect_true("title" %in% names(o$yAxis[[2]]))
+    expect_identical(o$yAxis[[1]]$title$text, "Intersection size")
+    expect_identical(o$xAxis[[2]]$left, "88%")
+    expect_identical(o$xAxis[[1]]$width, "86%")
+    # Matrix height: 6 sets of 26 px over 420.
+    expect_identical(o$yAxis[[2]]$top, "62.9%")
+    # Without split, one colour for every column.
+    plain <- deps_upset_highchart(res, bar_color = "black",
+                                  show_set_bars = FALSE)$x$hc_opts
+    expect_identical(unique(vapply(plain$series[[1]]$data, `[[`, "",
+                                   "color")), "black")
+    expect_length(plain$series, 4)
+})
+
+test_that("hidden columns are reported, and a .nadia draws the same UpSet", {
+    skip_if_not_installed("highcharter")
+    res <- local_result()
+    expect_message(deps_upset_highchart(res, min_size = 10),
+                   "^1 column\\(s\\) not shown: 1 below `min_size`\\.")
+    expect_message(deps_upset_highchart(res, max_columns = 3),
+                   "4 beyond `max_columns`")
+    expect_error(deps_upset_highchart(res, max_columns = 0), "at least 1")
+    expect_error(deps_upset_highchart(res, order = "nope"))
+    skip_if_not_installed("duckdb")
+    f <- withr::local_tempfile(fileext = ".nadia")
+    data(nadia_dia, package = "NADIA", envir = environment())
+    suppressMessages(write_nadia(f, nadia_dia, res, verbose = FALSE))
+    expect_identical(deps_upset_highchart(read_nadia(f))$x$hc_opts,
+                     deps_upset_highchart(res)$x$hc_opts)
 })

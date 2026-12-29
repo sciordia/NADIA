@@ -28,19 +28,24 @@
 .ix_count <- function(n) formatC(n, format = "d", big.mark = ",")
 
 #' A percentage with one decimal, as `Intl.NumberFormat("en-US")`
+#' @keywords internal
+#' @noRd
+.ix_percent <- function(v) paste0(.ix_fixed1(v), "%")
+
+#' One decimal, as JavaScript's `toFixed(1)`
 #'
 #' JavaScript rounds the exact value half away from zero; `sprintf()` rounds
 #' exact ties to even. They differ only on exact ties such as 12.25, found from
 #' the exact decimal expansion of the double.
 #' @keywords internal
 #' @noRd
-.ix_percent <- function(v) {
+.ix_fixed1 <- function(v) {
   out <- sprintf("%.1f", v)
   exact <- sprintf("%.60f", v)
   tail_digits <- sub("^[^.]*\\.[0-9]", "", exact)
   tie <- grepl("^50*$", tail_digits)
   out[tie] <- sprintf("%.1f", (floor(abs(v[tie]) * 10) + 1) / 10 * sign(v[tie]))
-  paste0(out, "%")
+  out
 }
 
 #' A colour with an opacity, as NADIA IRIS writes it
@@ -505,5 +510,434 @@ deps_venn_highchart <- function(
                                                         max = box[4]))
   hc$x$hc_opts$series <- series
   attr(hc, "diagError") <- layout$diagError
+  hc
+}
+
+
+# =============================================================================
+# UpSet chart
+# =============================================================================
+
+#' Order keys of masks: fewer sets first, then the earlier set first
+#'
+#' A, B, C, AB, AC, BC, ABC: with the same number of sets, the mask holding the
+#' earliest set where they differ comes first.
+#' @return A list of keys for [order()].
+#' @keywords internal
+#' @noRd
+.upset_set_order <- function(mask, n) {
+  c(list(.venn_popcount(mask)),
+    lapply(seq_len(n) - 1L, function(b) {
+      -as.integer(bitwAnd(mask, bitwShiftL(1L, b)) != 0L)
+    }))
+}
+
+#' The columns of the UpSet chart
+#'
+#' The exclusive regions with at least `min_size` proteins, in the chosen
+#' order. With more than `max_columns`, the largest stay (size, then the order
+#' of sets), shown in the chosen order.
+#'
+#' @param regions The `regions` of [.ix_build()].
+#' @return A list with `columns` (rows of `regions`), `hidden` (regions not
+#'   shown) and `small` (of those, the ones below `min_size`).
+#' @keywords internal
+#' @noRd
+.upset_columns <- function(regions, n, order = c("size", "degree", "sets"),
+                           min_size = 1, max_columns = 30) {
+  order <- match.arg(order)
+  keys <- function(r) {
+    so <- .upset_set_order(r$mask, n)
+    switch(order,
+      size   = c(list(-r$size), so),
+      degree = c(list(r$degree, -r$size), so[-1]),
+      sets   = so)
+  }
+  sort_by <- function(r, k) r[do.call(base::order, c(k, method = "radix")), ,
+                              drop = FALSE]
+  kept <- regions[regions$size >= min_size, , drop = FALSE]
+  columns <- sort_by(kept, keys(kept))
+  if (nrow(columns) > max_columns) {
+    largest <- sort_by(kept, c(list(-kept$size),
+                               .upset_set_order(kept$mask, n)))
+    largest <- largest[seq_len(max_columns), , drop = FALSE]
+    columns <- sort_by(largest, keys(largest))
+  }
+  rownames(columns) <- NULL
+  list(columns = columns, hidden = nrow(regions) - nrow(columns),
+       small = nrow(regions) - nrow(kept))
+}
+
+#' The largest number 1, 2 or 5 x 10^k not above v (v >= 1)
+#' @keywords internal
+#' @noRd
+.upset_round_below <- function(v) {
+  power <- 10^floor(log10(v))
+  cand <- c(5, 2, 1) * power
+  cand[cand <= v][1]
+}
+
+#' The chart events of the UpSet chart
+#'
+#' The lines of the matrix let the pointer through to the dots under them.
+#' @keywords internal
+#' @noRd
+.upset_events_js <- function() {
+  highcharter::JS(
+    "function () {",
+    "  this.series.forEach(function (s) {",
+    "    if (s.options.className === 'upsetLinks' && s.group) {",
+    "      s.group.css({ pointerEvents: 'none' });",
+    "    }",
+    "  });",
+    "}")
+}
+
+#' UpSet chart of the differential proteins
+#'
+#' Draws the exclusive regions of the sets of [deps_intersections()] as
+#' columns, one per region, with a matrix below marking the sets of each
+#' column and, on the right, the size of every set (Lex et al., 2014). Unlike
+#' a Venn diagram it has no limit on the number of sets, and every count is
+#' shown at its exact height.
+#'
+#' @inheritParams deps_intersections
+#' @param order Order of the columns: `"size"` (largest first), `"degree"`
+#'   (fewest sets first, then largest) or `"sets"` (A, B, C, AB, AC, ...).
+#' @param min_size Smallest region shown.
+#' @param max_columns Most columns shown; the largest are kept.
+#' @param palette Colours of the sets, by position, as in
+#'   [deps_venn_highchart()].
+#' @param bar_color Colour of the columns.
+#' @param direction_colors With `split = TRUE`, colour each column by the
+#'   direction of its sets: `up_color` if all are up, `down_color` if all are
+#'   down, `mixed_color` otherwise.
+#' @param up_color,down_color,mixed_color Those colours.
+#' @param show_counts Write the size above each column.
+#' @param count_size Size in pixels of those numbers and of the set sizes.
+#' @param bar_radius Radius of the upper corners of the columns. It has no
+#'   effect yet: highcharter ships Highcharts 9, which cannot round only those
+#'   corners, so the columns are square.
+#' @param set_label_own_color Draw each set name in the colour of its set.
+#' @param show_set_sizes Add the size of each set to its name.
+#' @param dot_size Radius of the dots of the matrix.
+#' @param dot_set_colors Colour the dots of each set with its colour; if
+#'   `FALSE`, with `dot_color`.
+#' @param dot_color Colour of the dots when `dot_set_colors` is `FALSE`.
+#' @param empty_dot_color Colour of the dots of the sets a column leaves out.
+#' @param band_color Colour of the bands behind every other set.
+#' @param matrix_gap Room between the columns and the matrix, in percent of
+#'   the plot height (0 to 15).
+#' @param show_set_bars Draw the size of each set as a bar on the right.
+#' @param set_bars_width Width of that panel, in percent of the plot width
+#'   (10 to 40).
+#' @param set_bars_own_color Draw each bar in the colour of its set; if
+#'   `FALSE`, in `set_bar_color`.
+#' @param set_bar_color Colour of the bars when `set_bars_own_color` is
+#'   `FALSE`.
+#' @param show_set_bar_counts Write the size at the end of each bar.
+#' @param show_set_axis Show the scale under the bars.
+#' @param title Chart title; `NULL` for none.
+#' @param x_title,y_title Titles of the set-size axis and of the column axis;
+#'   `NULL` for `"Set size"` and `"Intersection size"`.
+#' @param height Chart height in pixels; `NULL` for one that grows with the
+#'   number of sets.
+#'
+#' @return A `highchart` object (highcharter).
+#'
+#' @details
+#' Columns are the exclusive regions (`mode = "distinct"` in ComplexHeatmap's
+#' terms): a protein counts in one column only, the one of all its sets.
+#' Columns left out by `min_size` or `max_columns` are reported in a message;
+#' their proteins are still in [deps_intersections()].
+#'
+#' Hovering a column or a dot of the matrix shows the sets of the column and
+#' its proteins. Styles common to every chart (title, fonts, grid) can be
+#' changed with the usual `highcharter::hc_*()` functions.
+#'
+#' @seealso [deps_intersections()] for the proteins of each column,
+#'   [deps_venn_highchart()] for a Venn diagram of up to six sets.
+#' @export
+#'
+#' @examples
+#' data(nadia_dia)
+#' res <- process_proteomics(nadia_dia, verbose = FALSE)
+#'
+#' if (requireNamespace("highcharter", quietly = TRUE)) {
+#'   deps_upset_highchart(res)
+#'
+#'   # Up and down apart, coloured by direction, fewest sets first
+#'   deps_upset_highchart(res, split = TRUE, order = "degree")
+#' }
+deps_upset_highchart <- function(
+    x,
+    comparisons = NULL,
+    split = FALSE,
+    p_col = c("adj.P.Val", "P.Value"),
+    alpha = NULL,
+    lfc_thr = NULL,
+    order = c("size", "degree", "sets"),
+    min_size = 1,
+    max_columns = 30,
+    palette = NULL,
+    bar_color = "#1D3557",
+    direction_colors = TRUE,
+    up_color = "#457B9D",
+    down_color = "#E63946",
+    mixed_color = "#8E6CB8",
+    show_counts = TRUE,
+    count_size = 11,
+    bar_radius = 4,
+    set_label_own_color = TRUE,
+    show_set_sizes = FALSE,
+    dot_size = 5,
+    dot_set_colors = TRUE,
+    dot_color = "#1D3557",
+    empty_dot_color = "#D9D9D9",
+    band_color = "#F1F3F4",
+    matrix_gap = 1.5,
+    show_set_bars = TRUE,
+    set_bars_width = 12,
+    set_bars_own_color = TRUE,
+    set_bar_color = "#1D3557",
+    show_set_bar_counts = TRUE,
+    show_set_axis = FALSE,
+    title = NULL,
+    x_title = NULL,
+    y_title = NULL,
+    height = NULL) {
+  .check_suggests("highcharter", "deps_upset_highchart()")
+  order <- match.arg(order)
+  .pa_check_style(
+    colours = list(bar_color = bar_color, up_color = up_color,
+                   down_color = down_color, mixed_color = mixed_color,
+                   dot_color = dot_color, empty_dot_color = empty_dot_color,
+                   band_color = band_color, set_bar_color = set_bar_color),
+    numbers = list(min_size = min_size, max_columns = max_columns,
+                   count_size = count_size, bar_radius = bar_radius,
+                   dot_size = dot_size, matrix_gap = matrix_gap,
+                   set_bars_width = set_bars_width),
+    flags   = list(direction_colors = direction_colors,
+                   show_counts = show_counts,
+                   set_label_own_color = set_label_own_color,
+                   show_set_sizes = show_set_sizes,
+                   dot_set_colors = dot_set_colors,
+                   show_set_bars = show_set_bars,
+                   set_bars_own_color = set_bars_own_color,
+                   show_set_bar_counts = show_set_bar_counts,
+                   show_set_axis = show_set_axis))
+  if (max_columns < 1) {
+    stop("`max_columns` must be at least 1.", call. = FALSE)
+  }
+
+  ix <- .ix_build(x, comparisons = comparisons, split = split, p_col = p_col,
+                  alpha = alpha, lfc_thr = lfc_thr)
+  set_names <- names(ix$sets)
+  sizes <- lengths(ix$sets)
+  n <- length(set_names)
+  colors <- unname(.ix_colors(palette, set_names))
+
+  cols <- .upset_columns(ix$regions, n, order = order, min_size = min_size,
+                         max_columns = max_columns)
+  columns <- cols$columns
+  k <- nrow(columns)
+  if (cols$hidden > 0) {
+    message(cols$hidden, " column(s) not shown: ",
+            if (cols$small > 0) paste0(cols$small, " below `min_size`"),
+            if (cols$small > 0 && cols$hidden > cols$small) " and ",
+            if (cols$hidden > cols$small)
+              paste0(cols$hidden - cols$small, " beyond `max_columns`"),
+            ". Their proteins are in deps_intersections().")
+  }
+
+  bits <- bitwShiftL(1L, seq_len(n) - 1L)
+  in_column <- function(mask) which(bitwAnd(mask, bits) != 0L)
+  tooltip <- paste0("<b>Only in: ", .pa_escape(columns$sets),
+                    "</b><br/>Proteins: <b>", .ix_count(columns$size),
+                    "</b>")
+
+  # --- Columns ---------------------------------------------------------------
+  directions <- ix$set_info$direction
+  column_color <- function(mask) {
+    if (direction_colors && split) {
+      d <- unique(directions[in_column(mask)])
+      if (length(d) == 1L) return(if (d == "Up") up_color else down_color)
+      return(mixed_color)
+    }
+    bar_color
+  }
+  count_style <- list(fontSize = paste0(count_size, "px"),
+                      fontWeight = "normal", color = .IX_INK,
+                      textOutline = "none")
+  series <- list(list(
+    type = "column",
+    name = "Intersection size",
+    yAxis = 0,
+    showInLegend = FALSE,
+    borderWidth = 0,
+    # Rounded upper corners need Highcharts 11; highcharter ships 9.
+    borderRadius = 0,
+    pointPadding = 0.12,
+    groupPadding = 0,
+    data = lapply(seq_len(k), function(j) {
+      list(x = j - 1, y = columns$size[j],
+           color = column_color(columns$mask[j]),
+           custom = list(mask = columns$mask[j], tooltip = tooltip[j],
+                         text = .ix_count(columns$size[j])))
+    }),
+    dataLabels = list(
+      enabled = show_counts, crop = FALSE, overflow = "allow",
+      style = count_style,
+      formatter = highcharter::JS(
+        "function () { return this.point.custom.text; }"))))
+
+  # --- Matrix ----------------------------------------------------------------
+  matrix_series <- list(yAxis = 1, type = "scatter", showInLegend = FALSE,
+                        states = list(inactive = list(opacity = 1),
+                                      hover = list(enabled = FALSE)))
+  empty <- filled <- lines <- list()
+  for (j in seq_len(k)) {
+    members <- in_column(columns$mask[j])
+    point <- function(i) list(x = j - 1, y = i - 1,
+                              custom = list(mask = columns$mask[j],
+                                            tooltip = tooltip[j]))
+    for (i in seq_len(n)) {
+      if (i %in% members) {
+        p <- point(i)
+        p$color <- if (dot_set_colors) colors[i] else dot_color
+        filled[[length(filled) + 1L]] <- p
+      } else {
+        empty[[length(empty) + 1L]] <- point(i)
+      }
+    }
+    if (length(members) > 1) {
+      lines <- c(lines, list(list(x = j - 1, y = members[1] - 1),
+                             list(x = j - 1, y = members[length(members)] - 1),
+                             list(x = j - 1, y = NA)))
+    }
+  }
+  series[[2]] <- utils::modifyList(matrix_series, list(
+    name = "empty", data = empty, color = empty_dot_color,
+    marker = list(symbol = "circle", radius = dot_size,
+                  fillColor = empty_dot_color, lineWidth = 0)))
+  series[[3]] <- utils::modifyList(matrix_series, list(
+    type = "line", name = "links", data = lines,
+    lineWidth = max(1, dot_size * 0.45), marker = list(enabled = FALSE),
+    enableMouseTracking = FALSE, connectNulls = FALSE,
+    className = "upsetLinks",
+    color = if (dot_set_colors) .IX_INK else dot_color))
+  series[[4]] <- utils::modifyList(matrix_series, list(
+    name = "members", data = filled,
+    marker = list(symbol = "circle", radius = dot_size, lineWidth = 0)))
+
+  # --- Set sizes -------------------------------------------------------------
+  bars <- show_set_bars && n > 0
+  share <- if (bars) min(40, max(10, set_bars_width)) else 0
+  gap <- if (bars) 2 else 0
+  largest <- max(1, sizes)
+  if (bars) {
+    half <- 0.34
+    for (i in seq_len(n)) {
+      size <- sizes[[i]]
+      series[[length(series) + 1L]] <- list(
+        type = "polygon", name = paste0("set-", i - 1), xAxis = 1, yAxis = 1,
+        showInLegend = FALSE, enableMouseTracking = FALSE,
+        color = if (set_bars_own_color) colors[i] else set_bar_color,
+        lineWidth = 0, marker = list(enabled = FALSE),
+        states = list(inactive = list(opacity = 1)),
+        data = if (size > 0) list(c(0, i - 1 - half), c(size, i - 1 - half),
+                                  c(size, i - 1 + half), c(0, i - 1 + half))
+               else list())
+    }
+    if (show_set_bar_counts) {
+      series[[length(series) + 1L]] <- list(
+        type = "scatter", name = "set-sizes", xAxis = 1, yAxis = 1,
+        showInLegend = FALSE, enableMouseTracking = FALSE,
+        marker = list(enabled = FALSE),
+        states = list(inactive = list(opacity = 1)),
+        data = lapply(seq_len(n), function(i) {
+          list(x = sizes[[i]], y = i - 1,
+               custom = list(text = .ix_count(sizes[[i]])))
+        }),
+        dataLabels = list(
+          enabled = TRUE, align = "left", verticalAlign = "middle", x = 4,
+          y = 0, crop = FALSE, overflow = "allow", allowOverlap = TRUE,
+          style = count_style,
+          formatter = highcharter::JS(
+            "function () { return this.point.custom.text; }")))
+    }
+  }
+
+  # --- Axes ------------------------------------------------------------------
+  pct <- function(v) paste0(format(v, digits = 15), "%")
+  axis_style <- list(
+    labels = list(style = list(color = .IX_INK, fontSize = "12px")),
+    title  = list(style = list(color = .IX_INK, fontSize = "13px",
+                               fontWeight = 500)),
+    gridLineColor = .IX_GRID, lineColor = .IX_GRID, tickLength = 0)
+  width <- pct(100 - share - gap)
+  column_axis <- utils::modifyList(axis_style, list(
+    width = width, min = -0.5, max = max(0, k - 0.5), startOnTick = FALSE,
+    endOnTick = FALSE, lineWidth = 0, gridLineWidth = 0,
+    labels = list(enabled = FALSE),
+    categories = as.list(.pa_escape(columns$sets))))
+  # modifyList() drops NULL elements: an axis without a title is set apart.
+  column_axis$title <- list(text = NULL)
+  set_axis <- utils::modifyList(axis_style, list(
+    left = pct(100 - share), width = pct(share), min = 0,
+    max = largest * (if (show_set_bar_counts) 1.3 else 1.05),
+    startOnTick = FALSE, endOnTick = FALSE,
+    tickPositions = list(0, .upset_round_below(largest)),
+    lineWidth = 0, gridLineWidth = 0,
+    labels = list(enabled = TRUE, distance = 6),
+    title = list(text = x_title %||% "Set size"),
+    visible = bars && show_set_axis))
+
+  set_text <- if (show_set_sizes) {
+    paste0(set_names, " (", .ix_count(sizes), ")")
+  } else set_names
+  names_html <- .pa_escape(set_text)
+  matrix_height <- max(0.2, min(0.55, n * 26 / 420))
+  matrix_gap <- min(15, max(0, matrix_gap)) / 100
+  even <- seq(0, n - 1, by = 2)
+  matrix_axis <- utils::modifyList(axis_style, list(
+    categories = as.list(names_html),
+    reversed = TRUE, min = -0.5, max = n - 0.5, startOnTick = FALSE,
+    endOnTick = FALSE, tickPositions = as.list(seq_len(n) - 1),
+    gridLineWidth = 0, lineWidth = 0, offset = 0,
+    plotBands = lapply(even, function(i) {
+      list(from = i - 0.5, to = i + 0.5, color = band_color)
+    }),
+    top = paste0(.ix_fixed1((1 - matrix_height) * 100), "%"),
+    height = paste0(.ix_fixed1(matrix_height * 100), "%")))
+  matrix_axis$title <- list(text = NULL)
+  if (set_label_own_color) {
+    matrix_axis$labels$formatter <- highcharter::JS(
+      "function () {",
+      paste0("  var colors = ", jsonlite::toJSON(colors), ";"),
+      "  return '<span style=\"color:' + colors[this.pos] + '\">' +",
+      "    this.value + '</span>';",
+      "}")
+  }
+  size_axis <- utils::modifyList(axis_style, list(
+    width = width, top = "0%",
+    height = paste0(.ix_fixed1((1 - matrix_height - matrix_gap) * 100), "%"),
+    offset = 0, min = 0, title = list(text = y_title %||% "Intersection size")))
+
+  # --- Chart -----------------------------------------------------------------
+  hc <- .ix_chart(height %||% .ix_height(n), title,
+                  events = list(load = .upset_events_js())) |>
+    highcharter::hc_legend(enabled = FALSE) |>
+    highcharter::hc_tooltip(formatter = .ix_tooltip_js(), useHTML = TRUE,
+                            animation = FALSE, hideDelay = 50,
+                            backgroundColor = "#FFFFFF",
+                            style = list(color = .IX_INK)) |>
+    highcharter::hc_plotOptions(series = list(
+      animation = FALSE, turboThreshold = 0, stickyTracking = FALSE,
+      states = list(inactive = list(opacity = 1))))
+
+  hc$x$hc_opts$xAxis  <- list(column_axis, set_axis)
+  hc$x$hc_opts$yAxis  <- list(size_axis, matrix_axis)
+  hc$x$hc_opts$series <- series
   hc
 }

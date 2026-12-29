@@ -170,6 +170,7 @@ reference:
   contents:
   - deps_intersections
   - deps_venn_highchart
+  - deps_upset_highchart
 
 - title: Static figures
   desc: Heatmaps through tidyHeatmap and ComplexHeatmap.
