@@ -1036,7 +1036,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.2      BiocStyle_2.42.1
+#> [1] NADIA_1.0.2      BiocStyle_2.42.2
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] SummarizedExperiment_1.44.1 xfun_0.64                  
@@ -1056,7 +1056,7 @@ sessionInfo()
 #> [29] pkgdown_2.2.1               jquerylib_0.1.4            
 #> [31] rrcov_1.7-7                 tidyr_1.3.2                
 #> [33] MASS_7.3-66                 cachem_1.1.0               
-#> [35] DelayedArray_0.40.0         limma_4.0.1                
+#> [35] DelayedArray_0.40.1         limma_4.0.1                
 #> [37] abind_1.4-8                 robustbase_0.99-7          
 #> [39] tidyselect_1.2.1            digest_0.6.39              
 #> [41] mvtnorm_1.5-0               stringi_1.8.9              
@@ -1065,7 +1065,7 @@ sessionInfo()
 #> [47] pcaPP_2.0-7                 fastmap_1.2.0              
 #> [49] grid_4.6.2                  cli_3.6.6                  
 #> [51] SparseArray_1.14.0          magrittr_2.0.5             
-#> [53] S4Arrays_1.14.3             rrcovNA_0.5-3              
+#> [53] S4Arrays_1.14.4             rrcovNA_0.5-3              
 #> [55] withr_3.0.3                 rmarkdown_2.33             
 #> [57] XVector_0.54.0              matrixStats_1.6.0          
 #> [59] otel_0.3.0                  norm_1.0-11.1              

@@ -1111,7 +1111,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.2      BiocStyle_2.42.1
+#> [1] NADIA_1.0.2      BiocStyle_2.42.2
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] DBI_1.4.0                   Rdpack_2.6.6               
@@ -1129,7 +1129,7 @@ sessionInfo()
 #>  [25] ragg_1.6.0                  bit_4.6.0                  
 #>  [27] purrr_1.3.0                 xfun_0.64                  
 #>  [29] cachem_1.1.0                jsonlite_2.1.0             
-#>  [31] blob_1.3.0                  DelayedArray_0.40.0        
+#>  [31] blob_1.3.0                  DelayedArray_0.40.1        
 #>  [33] BiocParallel_1.48.1         parallel_4.6.2             
 #>  [35] cluster_2.1.8.3             R6_2.6.1                   
 #>  [37] bslib_0.12.0                stringi_1.8.9              
@@ -1166,7 +1166,7 @@ sessionInfo()
 #>  [99] edgeR_5.0.1                 AnnotationDbi_1.76.1       
 #> [101] MsCoreUtils_1.26.0          nlme_3.1-171               
 #> [103] cli_3.6.6                   textshaping_1.1.0          
-#> [105] S4Arrays_1.14.3             dplyr_1.2.1                
+#> [105] S4Arrays_1.14.4             dplyr_1.2.1                
 #> [107] gtable_0.3.6                DEoptimR_1.2-2             
 #> [109] logging_0.10-111            sass_0.5.0                 
 #> [111] digest_0.6.39               BiocGenerics_0.60.1        

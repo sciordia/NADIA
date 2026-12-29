@@ -1528,7 +1528,7 @@ sessionInfo()
 #> [1] tcltk     stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.2        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.1  
+#> [1] NADIA_1.0.2        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.2  
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                 magrittr_2.0.5             
@@ -1540,7 +1540,7 @@ sessionInfo()
 #>  [19] rmarkdown_2.33              ragg_1.6.0                  highcharter_12.6.0         
 #>  [22] purrr_1.3.0                 xfun_0.64                   cachem_1.1.0               
 #>  [25] jsonlite_2.1.0              tidyHeatmap_1.13.4          yyjsonr_0.1.22             
-#>  [28] DelayedArray_0.40.0         parallel_4.6.2              cluster_2.1.8.3            
+#>  [28] DelayedArray_0.40.1         parallel_4.6.2              cluster_2.1.8.3            
 #>  [31] R6_2.6.1                    bslib_0.12.0                stringi_1.8.9              
 #>  [34] RColorBrewer_1.1-3          limma_4.0.1                 Mfuzz_2.74.0               
 #>  [37] rrcov_1.7-7                 GenomicRanges_1.66.0        jquerylib_0.1.4            
@@ -1561,7 +1561,7 @@ sessionInfo()
 #>  [82] fs_2.1.0                    mvtnorm_1.5-0               grid_4.6.2                 
 #>  [85] tidyr_1.3.2                 MsCoreUtils_1.26.0          colorspace_2.1-4           
 #>  [88] patchwork_1.3.2             cli_3.6.6                   textshaping_1.1.0          
-#>  [91] S4Arrays_1.14.3             viridisLite_0.4.3           ComplexHeatmap_2.30.0      
+#>  [91] S4Arrays_1.14.4             viridisLite_0.4.3           ComplexHeatmap_2.30.0      
 #>  [94] dplyr_1.2.1                 gtable_0.3.6                DEoptimR_1.2-2             
 #>  [97] sass_0.5.0                  digest_0.6.39               BiocGenerics_0.60.1        
 #> [100] SparseArray_1.14.0          rjson_0.2.23                htmlwidgets_1.6.4          

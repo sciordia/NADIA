@@ -1275,7 +1275,7 @@ sessionInfo()
 #> [1] tcltk     stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.2        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.1  
+#> [1] NADIA_1.0.2        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.2  
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] SummarizedExperiment_1.44.1 xfun_0.64                   bslib_0.12.0               
@@ -1290,13 +1290,13 @@ sessionInfo()
 #> [28] sass_0.5.0                  lazyeval_0.2.3              yaml_2.3.12                
 #> [31] rrcov_1.7-7                 pillar_1.11.1               pkgdown_2.2.1              
 #> [34] jquerylib_0.1.4             tidyr_1.3.2                 MASS_7.3-66                
-#> [37] cachem_1.1.0                DelayedArray_0.40.0         limma_4.0.1                
+#> [37] cachem_1.1.0                DelayedArray_0.40.1         limma_4.0.1                
 #> [40] abind_1.4-8                 robustbase_0.99-7           tidyselect_1.2.1           
 #> [43] digest_0.6.39               mvtnorm_1.5-0               dplyr_1.2.1                
 #> [46] duckdb_2.0.1                purrr_1.3.0                 bookdown_0.48              
 #> [49] splines_4.6.2               pcaPP_2.0-7                 fastmap_1.2.0              
 #> [52] grid_4.6.2                  cli_3.6.6                   SparseArray_1.14.0         
-#> [55] magrittr_2.0.5              S4Arrays_1.14.3             rrcovNA_0.5-3              
+#> [55] magrittr_2.0.5              S4Arrays_1.14.4             rrcovNA_0.5-3              
 #> [58] e1071_1.7-17                reactR_0.6.1                withr_3.0.3                
 #> [61] rmarkdown_2.33              XVector_0.54.0              matrixStats_1.6.0          
 #> [64] otel_0.3.0                  norm_1.0-11.1               ragg_1.6.0                 

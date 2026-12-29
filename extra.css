@@ -101,6 +101,15 @@ main table {
   max-width: 100%;
 }
 
+/* With `display: block`, a caption is only as wide as the grid, so under a
+   two-column table it broke into four short lines. There it takes the width of
+   its text, up to the column; the grid widens to match, as under BiocStyle.
+   Wider tables keep their captions as they were. */
+main table:not(:has(tr > :nth-child(3))) > caption {
+  width: max-content;
+  max-width: 100%;
+}
+
 /* ==========================================================================
    Articles
    ==========================================================================

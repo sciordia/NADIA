@@ -1152,7 +1152,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.0.2      BiocStyle_2.42.1
+#> [1] NADIA_1.0.2      BiocStyle_2.42.2
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                
@@ -1168,7 +1168,7 @@ sessionInfo()
 #>  [21] purrr_1.3.0                 xfun_0.64                  
 #>  [23] cachem_1.1.0                jsonlite_2.1.0             
 #>  [25] tidyHeatmap_1.13.4          yyjsonr_0.1.22             
-#>  [27] DelayedArray_0.40.0         parallel_4.6.2             
+#>  [27] DelayedArray_0.40.1         parallel_4.6.2             
 #>  [29] cluster_2.1.8.3             R6_2.6.1                   
 #>  [31] bslib_0.12.0                stringi_1.8.9              
 #>  [33] RColorBrewer_1.1-3          limma_4.0.1                
@@ -1197,7 +1197,7 @@ sessionInfo()
 #>  [79] grid_4.6.2                  tidyr_1.3.2                
 #>  [81] MsCoreUtils_1.26.0          colorspace_2.1-4           
 #>  [83] patchwork_1.3.2             cli_3.6.6                  
-#>  [85] textshaping_1.1.0           S4Arrays_1.14.3            
+#>  [85] textshaping_1.1.0           S4Arrays_1.14.4            
 #>  [87] viridisLite_0.4.3           ComplexHeatmap_2.30.0      
 #>  [89] dplyr_1.2.1                 gtable_0.3.6               
 #>  [91] DEoptimR_1.2-2              sass_0.5.0                 
