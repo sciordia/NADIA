@@ -1,3 +1,11 @@
+# NADIA 1.1.3
+
+## New features
+
+* New `deps_intersections()`, `deps_venn_highchart()` and
+  `deps_upset_highchart()`: differential proteins shared between comparisons,
+  as a table, an area-proportional Venn diagram and an UpSet chart.
+
 # NADIA 1.1.2
 
 ## New features
