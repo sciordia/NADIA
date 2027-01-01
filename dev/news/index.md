@@ -1,5 +1,17 @@
 # Changelog
 
+## NADIA 1.1.4
+
+### Significant user-visible changes
+
+- [`protein_abundance_highchart()`](https://sciordia.github.io/NADIA/dev/reference/protein_abundance_highchart.md):
+  `{protein}` in `title` is now the accession; use `{gene}` for the
+  gene.
+
+### Bug fixes
+
+- A Venn layout test no longer depends on the platform.
+
 ## NADIA 1.1.3
 
 ### New features

@@ -1323,7 +1323,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.1.3      BiocStyle_2.42.2
+#> [1] NADIA_1.1.4      BiocStyle_2.42.2
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] SummarizedExperiment_1.44.1 gtable_0.3.6               

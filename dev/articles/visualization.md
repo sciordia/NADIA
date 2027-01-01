@@ -1722,7 +1722,7 @@ sessionInfo()
 #> [1] tcltk     stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.1.3        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.2  
+#> [1] NADIA_1.1.4        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.2  
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] gridExtra_2.3.1             rlang_1.3.0                 magrittr_2.0.5             

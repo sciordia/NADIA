@@ -722,7 +722,7 @@ sessionInfo()
 #> [8] base     
 #> 
 #> other attached packages:
-#> [1] NADIA_1.1.3        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.2  
+#> [1] NADIA_1.1.4        DynDoc_1.92.0      widgetTools_1.92.0 BiocStyle_2.42.2  
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] tidyselect_1.2.1            rrcovNA_0.5-3              
