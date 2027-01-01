@@ -59,6 +59,23 @@
        call. = FALSE)
 }
 
+#' A short name for a protein group
+#'
+#' Splits on `;`, trims the entries and drops the empty ones. One entry is
+#' returned as is; `n > 1` give the first, a space and `+<n - 1>`
+#' (`"P1;P2;P3"` -> `"P1 +2"`). Text with no entry is returned unchanged.
+#'
+#' @param x A single string: accessions or gene names of one group.
+#' @return A single string.
+#' @keywords internal
+#' @noRd
+.pa_group_label <- function(x) {
+  parts <- trimws(strsplit(as.character(x), ";", fixed = TRUE)[[1]])
+  parts <- parts[!is.na(parts) & nzchar(parts)]
+  if (!length(parts)) return(as.character(x))
+  if (length(parts) == 1L) parts else paste0(parts[1], " +", length(parts) - 1L)
+}
+
 #' The two conditions of a comparison
 #'
 #' NADIA writes a comparison as `"<numerator>-<reference>"`. Rather than split
@@ -97,7 +114,12 @@
 #'   order of the condition factor.
 #' @return A list:
 #'   * `protein`, `gene`, `label` (the gene if there is one, else the
-#'     identifier: what `{protein}` stands for in a title);
+#'     identifier; what `{protein}` stood for before 1.1.4, kept for
+#'     compatibility);
+#'   * `protein_label` and `gene_label`: the group's accessions and genes
+#'     shortened by `.pa_group_label()`, what `{protein}` and `{gene}` stand
+#'     for in a title (`gene_label` is `protein_label` when there is no
+#'     gene);
 #'   * `assay` (the argument), `assay_name` (the assay in the object) and
 #'     `measure` (`"Observed"`, `"Normalized"`, `"Corrected"` or
 #'     `"Imputed"`), and `corrected` (whether the analysis was
@@ -200,18 +222,24 @@
   gene <- as.character(SummarizedExperiment::rowData(se)[id, "Gene.Names"])
   if (length(gene) == 0L || is.na(gene) || !nzchar(gene)) gene <- NA_character_
 
-  list(protein     = id,
-       gene        = gene,
-       label       = if (is.na(gene)) id else gene,
-       assay       = assay,
-       assay_name  = assay_name,
-       measure     = c(imputed = "Imputed", norm = "Normalized",
-                       corrected = "Corrected", observed = "Observed")[[assay]],
-       corrected   = !is.na(roles$corrected),
-       scale       = scale,
-       samples     = samples,
-       conditions  = condition_order,
-       comparisons = de)
+  protein_label <- .pa_group_label(id)
+
+  list(protein       = id,
+       gene          = gene,
+       label         = if (is.na(gene)) id else gene,
+       protein_label = protein_label,
+       gene_label    = if (is.na(gene)) protein_label
+                       else .pa_group_label(gene),
+       assay         = assay,
+       assay_name    = assay_name,
+       measure       = c(imputed = "Imputed", norm = "Normalized",
+                         corrected = "Corrected",
+                         observed = "Observed")[[assay]],
+       corrected     = !is.na(roles$corrected),
+       scale         = scale,
+       samples       = samples,
+       conditions    = condition_order,
+       comparisons   = de)
 }
 
 #' Box statistics of one condition
@@ -502,8 +530,10 @@
 #' @param significance_size,significance_bold Size in pixels and weight of the
 #'   asterisks (`ns` is drawn at 80% of the size).
 #' @param title Chart title; `NULL` for none. `{protein}` is replaced by the
-#'   gene name (or the identifier if there is none) and `{comparison}` by
-#'   `comparison`.
+#'   accession (`Protein.IDs`), `{gene}` by the gene name (the accession if
+#'   there is none) and `{comparison}` by `comparison`. A group is shortened
+#'   to its first member and the count of the others, so `"P1;P2;P3"` reads
+#'   `"P1 +2"`; `{protein}` and `{gene}` count their own members.
 #' @param x_title,y_title Axis titles; `NULL` for `"Sample"` or `"Condition"`
 #'   and `"<Imputed|Normalized|Corrected|Observed> intensity (log2)"`.
 #' @param height Chart height in pixels; `NULL` for the default.
@@ -791,7 +821,9 @@ protein_abundance_highchart <- function(
     if (scale == "log2") y_title <- paste0(y_title, " (log\u2082)")
   }
   if (!is.null(title)) {
-    title <- gsub("{protein}", d$label, as.character(title), fixed = TRUE)
+    title <- gsub("{protein}", d$protein_label, as.character(title),
+                  fixed = TRUE)
+    title <- gsub("{gene}", d$gene_label, title, fixed = TRUE)
     title <- gsub("{comparison}", comparison %||% "", title, fixed = TRUE)
   }
 

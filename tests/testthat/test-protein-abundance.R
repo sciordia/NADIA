@@ -202,6 +202,44 @@ test_that("a protein is found by identifier or by gene name", {
     expect_identical(d$protein, "A0A140T897;P02769")
     expect_identical(d$gene, "ALB")
     expect_identical(d$label, "ALB")
+    expect_identical(d$protein_label, "A0A140T897 +1")
+    expect_identical(d$gene_label, "ALB")
+})
+
+test_that("a group is named by its first member and the count of the others", {
+    label <- NADIA:::.pa_group_label
+    expect_identical(label("P1"), "P1")
+    expect_identical(label("P1;P2;P3"), "P1 +2")
+    expect_identical(label("P1; P2"), "P1 +1")
+    expect_identical(label(" ;G2"), "G2")
+    expect_identical(label(" P1 ;;P2; "), "P1 +1")
+    expect_identical(label(";"), ";")
+})
+
+# The ALB row renamed as another group, with other genes.
+with_group <- function(res, id, gene) {
+    i <- match("A0A140T897;P02769", rownames(res$se_proc))
+    rownames(res$se_proc)[i] <- id
+    rd <- SummarizedExperiment::rowData(res$se_proc)
+    rd$Gene.Names[i] <- gene
+    SummarizedExperiment::rowData(res$se_proc) <- rd
+    res
+}
+
+test_that("{protein} and {gene} count their own members", {
+    res <- local_result()
+    d <- NADIA:::.pa_data(with_group(res, "P1;P2;P3", "G1;G2"), "P1;P2;P3")
+    expect_identical(c(d$protein_label, d$gene_label), c("P1 +2", "G1 +1"))
+
+    # Without a gene, {gene} is the accession.
+    for (g in list(NA_character_, "")) {
+        d <- NADIA:::.pa_data(with_group(res, "P1;P2", g), "P1;P2")
+        expect_identical(c(d$protein_label, d$gene_label), c("P1 +1", "P1 +1"))
+    }
+
+    # Spaces and empty entries are dropped.
+    d <- NADIA:::.pa_data(with_group(res, "P1; P2", " ;G2"), "P1; P2")
+    expect_identical(c(d$protein_label, d$gene_label), c("P1 +1", "G2"))
 })
 
 test_that("an unknown or ambiguous protein is an error that says why", {
@@ -465,14 +503,22 @@ test_that("texts, palette and condition order are honoured", {
     hc <- protein_abundance_highchart(
         res, "ALB", view = "boxplot", comparison = "B-A",
         condition_order = c("B", "A"), palette = c(A = "red", B = "navy"),
-        title = "{protein} in {comparison}", x_title = "Group", y_title = "Value")
+        title = "{gene} ({protein}) in {comparison}", x_title = "Group",
+        y_title = "Value")
     o <- hc$x$hc_opts
-    expect_identical(o$title$text, "ALB in B-A")
+    expect_identical(o$title$text, "ALB (A0A140T897 +1) in B-A")
     expect_identical(o$xAxis$title$text, "Group")
     expect_identical(o$yAxis$title$text, "Value")
     expect_identical(unlist(o$xAxis$categories), c("B", "A"))
     box <- series_named(hc, "Distribution")[[1]]
     expect_identical(vapply(box$data, `[[`, "", "color"), c("#000080", "#FF0000"))
+})
+
+test_that("the title names a group by its accession and its gene", {
+    skip_if_not_installed("highcharter")
+    res <- with_group(local_result(), "P1;P2;P3", "G1;G2")
+    hc <- protein_abundance_highchart(res, "G2", title = "{protein} / {gene}")
+    expect_identical(hc$x$hc_opts$title$text, "P1 +2 / G1 +1")
 })
 
 test_that("a .nadia file draws the same chart", {

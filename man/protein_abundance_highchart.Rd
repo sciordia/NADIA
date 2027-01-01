@@ -111,8 +111,10 @@ brackets.}
 asterisks (\code{ns} is drawn at 80\% of the size).}
 
 \item{title}{Chart title; \code{NULL} for none. \code{{protein}} is replaced by the
-gene name (or the identifier if there is none) and \code{{comparison}} by
-\code{comparison}.}
+accession (\code{Protein.IDs}), \code{{gene}} by the gene name (the accession if
+there is none) and \code{{comparison}} by \code{comparison}. A group is shortened
+to its first member and the count of the others, so \code{"P1;P2;P3"} reads
+\code{"P1 +2"}; \code{{protein}} and \code{{gene}} count their own members.}
 
 \item{x_title, y_title}{Axis titles; \code{NULL} for \code{"Sample"} or \code{"Condition"}
 and \code{"<Imputed|Normalized|Corrected|Observed> intensity (log2)"}.}
